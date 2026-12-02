@@ -30,5 +30,12 @@ namespace prog_ing_azrv.Server.Implementations.Services
             var user  = new User() {  UserName = username, Bio = bio };
             await uow.Users.InsertUser(user);
         }
+
+        public async Task UpdateUser(string userID,string newBio)
+        {
+            User user = await uow.Users.GetUserByUserId(userID);
+            user.Bio= newBio;
+            await uow.Users.UpdateUser(user);
+        }
     }
 }

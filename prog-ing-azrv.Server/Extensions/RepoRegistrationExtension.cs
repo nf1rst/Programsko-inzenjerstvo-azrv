@@ -1,5 +1,6 @@
 ﻿using prog_ing_azrv.Server.Implementations.Repos;
 using prog_ing_azrv.Server.Interfaces.Repos;
+using prog_ing_azrv.Server.Models.M2N;
 
 namespace prog_ing_azrv.Server.Extensions
 {
@@ -10,6 +11,9 @@ namespace prog_ing_azrv.Server.Extensions
             services.AddScoped<IUserRepo, UserRepo>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<ISkillRepo, SkillRepo>();
+
+            services.AddScoped<IUserSkillRepo, UserSkillRepo>();
+            services.AddScoped<IUserUserRepo, UserUserRepo>();
 
             return services;
         }

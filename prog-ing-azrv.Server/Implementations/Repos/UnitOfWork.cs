@@ -9,15 +9,23 @@ namespace prog_ing_azrv.Server.Implementations.Repos
         private readonly AzrvContext context;
         public IUserRepo Users { get; }
         public ISkillRepo Skills { get; }
+
+        public IUserSkillRepo UserSkills { get; }
+        public IUserUserRepo UserUser { get; }
+
         public UnitOfWork(
             AzrvContext context,
             IUserRepo users,
-            ISkillRepo skills
+            ISkillRepo skills,
+            IUserSkillRepo userSkills,
+            IUserUserRepo userUser
             )
         {
             this.context = context;
             this.Users = users;
             this.Skills = skills;
+            this.UserSkills = userSkills;
+            this.UserUser = userUser;
         }
         public void Dispose()
         {

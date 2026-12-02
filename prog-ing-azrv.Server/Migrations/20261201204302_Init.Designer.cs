@@ -11,7 +11,7 @@ using prog_ing_azrv.Server.Data;
 namespace prog_ing_azrv.Server.Migrations
 {
     [DbContext(typeof(AzrvContext))]
-    [Migration("20261116100212_Init")]
+    [Migration("20261201204302_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -265,7 +265,7 @@ namespace prog_ing_azrv.Server.Migrations
 
                     b.HasIndex("WantedStatusId");
 
-                    b.ToTable("UserSkill");
+                    b.ToTable("UserSkills");
                 });
 
             modelBuilder.Entity("prog_ing_azrv.Server.Models.M2N.UserUser", b =>
