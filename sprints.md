@@ -1,5 +1,5 @@
 # Cilj sprinta
-Uspostaviti slojevite backend arhitekturu (kontroller -> servis -> repo -> DBContext), implementirati autentifikaciju i autorizaciju korisnika te isporučiti prvi upotrebljivi korisnički tok: registracija, prijava i stranica pregleda profila
+Uspostaviti slojevite backend arhitekturu (kontroler -> servis -> repo -> DBContext), implementirati autentifikaciju i autorizaciju korisnika te isporučiti prvi upotrebljivi korisnički tok: registracija, prijava i stranica pregleda profila
 
 ## Definition of Ready
 
@@ -19,7 +19,7 @@ Svaka stavka iz backloga spremna je kad:
 
 ## Definition of Done 
 
-Svaka stavka iz backlogaje gotova kad:
+Svaka stavka iz backloga je gotova kad:
 
 ### Kod 
 
