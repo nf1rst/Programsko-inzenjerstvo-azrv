@@ -265,7 +265,7 @@ namespace prog_ing_azrv.Server.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "UserSkill",
+                name: "UserSkills",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
@@ -277,27 +277,27 @@ namespace prog_ing_azrv.Server.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_UserSkill", x => x.Id);
+                    table.PrimaryKey("PK_UserSkills", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_UserSkill_AspNetUsers_UserID",
+                        name: "FK_UserSkills_AspNetUsers_UserID",
                         column: x => x.UserID,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_UserSkill_SkillLevel_SkillLevelID",
+                        name: "FK_UserSkills_SkillLevel_SkillLevelID",
                         column: x => x.SkillLevelID,
                         principalTable: "SkillLevel",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_UserSkill_Skills_SkillID",
+                        name: "FK_UserSkills_Skills_SkillID",
                         column: x => x.SkillID,
                         principalTable: "Skills",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_UserSkill_WantedStatus_WantedStatusId",
+                        name: "FK_UserSkills_WantedStatus_WantedStatusId",
                         column: x => x.WantedStatusId,
                         principalTable: "WantedStatus",
                         principalColumn: "Id",
@@ -376,23 +376,23 @@ namespace prog_ing_azrv.Server.Migrations
                 column: "SkillCategoryID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_UserSkill_SkillID",
-                table: "UserSkill",
+                name: "IX_UserSkills_SkillID",
+                table: "UserSkills",
                 column: "SkillID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_UserSkill_SkillLevelID",
-                table: "UserSkill",
+                name: "IX_UserSkills_SkillLevelID",
+                table: "UserSkills",
                 column: "SkillLevelID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_UserSkill_UserID",
-                table: "UserSkill",
+                name: "IX_UserSkills_UserID",
+                table: "UserSkills",
                 column: "UserID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_UserSkill_WantedStatusId",
-                table: "UserSkill",
+                name: "IX_UserSkills_WantedStatusId",
+                table: "UserSkills",
                 column: "WantedStatusId");
 
             migrationBuilder.CreateIndex(
@@ -430,7 +430,7 @@ namespace prog_ing_azrv.Server.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "UserSkill");
+                name: "UserSkills");
 
             migrationBuilder.DropTable(
                 name: "UserUser");

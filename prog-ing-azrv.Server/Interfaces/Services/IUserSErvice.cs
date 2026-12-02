@@ -7,5 +7,6 @@ namespace prog_ing_azrv.Server.Interfaces.Services
         Task<UserDTO> GetUserByUsername(string username);
         Task DeleteUser(string username);
         Task InserUser(string username, string password, string bio);
+        Task UpdateUser(string userId,string newBio);
     }
 }

@@ -262,7 +262,7 @@ namespace prog_ing_azrv.Server.Migrations
 
                     b.HasIndex("WantedStatusId");
 
-                    b.ToTable("UserSkill");
+                    b.ToTable("UserSkills");
                 });
 
             modelBuilder.Entity("prog_ing_azrv.Server.Models.M2N.UserUser", b =>

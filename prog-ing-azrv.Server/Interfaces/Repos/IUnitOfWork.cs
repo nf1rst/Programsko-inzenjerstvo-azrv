@@ -4,7 +4,8 @@
     {
         public IUserRepo Users{ get; }
         public ISkillRepo Skills { get; }
-
+        public IUserSkillRepo UserSkills { get; }
+        public IUserUserRepo UserUser{ get;}
         Task<int> SaveChangesAsync();
     }
 }

@@ -13,6 +13,8 @@ namespace prog_ing_azrv.Server.Data
 
         public DbSet<Skill> Skills{ get; set; }
         public DbSet<User> Users{ get; set; }
+        public DbSet<UserSkill> UserSkills { get; set; }
+        public DbSet<UserUser> UserUser{ get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

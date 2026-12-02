@@ -1,0 +1,55 @@
+﻿using Microsoft.EntityFrameworkCore;
+using prog_ing_azrv.Server.Data;
+using prog_ing_azrv.Server.Interfaces.Repos;
+using prog_ing_azrv.Server.Models.M2N;
+
+namespace prog_ing_azrv.Server.Implementations.Repos
+{
+    public class UserSkillRepo : IUserSkillRepo
+    {
+        private readonly AzrvContext context;
+        public UserSkillRepo(AzrvContext context)
+        {
+            this.context = context;
+        }
+
+        public async Task AddUserSkill(UserSkill userSkill)
+        {
+             await context.UserSkills.AddAsync(userSkill);
+        }
+
+        public async Task<ICollection<UserSkill>> GetUserSkillByUserId(string userId)
+        {
+            return await context.UserSkills
+                .Where(us => us.UserID == userId)
+                .OrderBy(us=>us.User.UserName)
+                .ToListAsync();
+        }
+
+        public Task RemoveUserSkill(UserSkill userSkill)
+        {
+            context.Remove(userSkill);
+            return Task.CompletedTask;
+        }
+        public Task<List<UserSkill>> GetByUserIdAsync(string userId) =>
+    context.UserSkills.AsNoTracking().Where(s => s.UserID == userId).ToListAsync();
+
+        public Task<bool> ExistsAsync(string userId, int skillId, int status) =>
+            context.UserSkills.AnyAsync(s => s.UserID == userId && s.SkillID == skillId && s.WantedStatusId == status);
+
+        public async Task AddAsync(UserSkill userSkill)
+        {
+            await context.UserSkills.AddAsync(userSkill);
+            await context.SaveChangesAsync();
+        }
+
+        public async Task<bool> DeleteAsync(int id, string userId)
+        {
+            var userSkill = await context.UserSkills.FirstOrDefaultAsync(s => s.Id == id && s.UserID == userId);
+            if (userSkill is null) return false;
+            context.UserSkills.Remove(userSkill);
+            await context.SaveChangesAsync();
+            return true;
+        }
+    }
+}
