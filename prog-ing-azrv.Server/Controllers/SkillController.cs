@@ -42,7 +42,7 @@ namespace prog_ing_azrv.Server.Controllers
         }
 
         [Authorize(Roles ="Admin")]
-        [HttpDelete("delete/{id:int}")]
+        [HttpDelete("delete")]
         public async Task<IActionResult> DeleteSkill(int id)
         {
             return await SkillService.DeleteSkillByIdAsync(id) ? NoContent() : NotFound();

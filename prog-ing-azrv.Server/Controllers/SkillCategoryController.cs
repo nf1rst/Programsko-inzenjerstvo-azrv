@@ -37,7 +37,7 @@ namespace prog_ing_azrv.Server.Controllers
 
 
         [Authorize(Roles ="Admin")]
-        [HttpDelete("delete/{id}")]
+        [HttpDelete("delete")]
         public async Task<IActionResult> Delete(int id)
         {
             await skillCategoryService.DeleteAsync(id);
