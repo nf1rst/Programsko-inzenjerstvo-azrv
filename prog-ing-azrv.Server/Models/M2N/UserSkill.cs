@@ -13,5 +13,6 @@ namespace prog_ing_azrv.Server.Models.M2N
         public int SkillLevelID{ get; set; }
         public WantedStatus WantedStatus{ get; set; }
         public int WantedStatusId{ get; set; }
+        public ICollection<Advertisement> Advertisments { get; set; }
     }
 }

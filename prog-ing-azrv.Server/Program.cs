@@ -35,10 +35,22 @@ var app = builder.Build();
 
 app.UseHttpsRedirection();
 
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.StartsWithSegments("/api/auth/register"))
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+    await next();
+});
+
 await app.SeedRolesAndAdminAsync();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+app.MapGroup("/api/auth/").MapIdentityApi<User>();
 
 app.MapPost("/api/auth/logout", async (SignInManager<User> signInmanager) =>
 {
@@ -46,25 +58,7 @@ app.MapPost("/api/auth/logout", async (SignInManager<User> signInmanager) =>
     return Results.Ok();
 }).RequireAuthorization();
 
-app.MapGroup("/api/auth").MapIdentityApi<User>()
-   .AddEndpointFilter(async (ctx, next) =>
-   {
-       var result = await next(ctx);
-
-       if (ctx.HttpContext.Request.Path.Value!.EndsWith("/register", StringComparison.OrdinalIgnoreCase))
-       {
-           var request = ctx.Arguments.OfType<RegisterRequest>().First();
-           var userManager = ctx.HttpContext.RequestServices.GetRequiredService<UserManager<User>>();
-           var user = await userManager.FindByEmailAsync(request.Email);
-
-           if (user is not null && !await userManager.IsInRoleAsync(user, "User"))
-               await userManager.AddToRoleAsync(user, "User");
-       }
-
-       return result;
-   });
-
-app.MapPost("/api/auth/register", async (RegisterRequest request, UserManager<User> userManager, IUserStore<User> userStore) =>
+app.MapPost("/api/auth/signup", async (RegisterRequest request, UserManager<User> userManager, IUserStore<User> userStore) =>
 {
     var emailStore = (IUserEmailStore<User>)userStore;
     var user = new User();

@@ -11,7 +11,7 @@ using prog_ing_azrv.Server.Data;
 namespace prog_ing_azrv.Server.Migrations
 {
     [DbContext(typeof(AzrvContext))]
-    [Migration("20261203111512_Init")]
+    [Migration("20261203155820_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -146,6 +146,72 @@ namespace prog_ing_azrv.Server.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.Advertisement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AdStatus")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("AdvertisementStatusId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Mode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("UserSkillId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdvertisementStatusId");
+
+                    b.HasIndex("UserSkillId");
+
+                    b.ToTable("Advertisement");
+                });
+
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.Enums.AdvertisementStatus", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AdvertisementStatus");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Active"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Paused"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Inactive"
+                        });
                 });
 
             modelBuilder.Entity("prog_ing_azrv.Server.Models.Enums.FriendshipStatus", b =>
@@ -453,6 +519,21 @@ namespace prog_ing_azrv.Server.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.Advertisement", b =>
+                {
+                    b.HasOne("prog_ing_azrv.Server.Models.Enums.AdvertisementStatus", null)
+                        .WithMany("Advertisments")
+                        .HasForeignKey("AdvertisementStatusId");
+
+                    b.HasOne("prog_ing_azrv.Server.Models.M2N.UserSkill", "UserSkill")
+                        .WithMany("Advertisments")
+                        .HasForeignKey("UserSkillId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("UserSkill");
+                });
+
             modelBuilder.Entity("prog_ing_azrv.Server.Models.M2N.UserSkill", b =>
                 {
                     b.HasOne("prog_ing_azrv.Server.Models.Skill", "Skill")
@@ -524,6 +605,11 @@ namespace prog_ing_azrv.Server.Migrations
                     b.Navigation("SkillCategory");
                 });
 
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.Enums.AdvertisementStatus", b =>
+                {
+                    b.Navigation("Advertisments");
+                });
+
             modelBuilder.Entity("prog_ing_azrv.Server.Models.Enums.FriendshipStatus", b =>
                 {
                     b.Navigation("UserUser");
@@ -537,6 +623,11 @@ namespace prog_ing_azrv.Server.Migrations
             modelBuilder.Entity("prog_ing_azrv.Server.Models.Enums.WantedStatus", b =>
                 {
                     b.Navigation("UserSkill");
+                });
+
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.M2N.UserSkill", b =>
+                {
+                    b.Navigation("Advertisments");
                 });
 
             modelBuilder.Entity("prog_ing_azrv.Server.Models.Skill", b =>

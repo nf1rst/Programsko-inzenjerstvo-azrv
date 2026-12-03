@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using prog_ing_azrv.Server.DTOs.Advertisements;
 using prog_ing_azrv.Server.DTOs.Skills;
 using prog_ing_azrv.Server.DTOs.UserSkill;
 using prog_ing_azrv.Server.DTOs.UserUser;
@@ -25,6 +26,13 @@ namespace prog_ing_azrv.Server.Mapper
             CreateMap<UserUser, UserUserDTO>()
                 .ForMember(dest => dest.FirstUserUsername, opt => opt.MapFrom(src => src.FirstUser.UserName))
                 .ForMember(dest => dest.SecondUserUsername, opt => opt.MapFrom(src => src.SecondUser.UserName));
+
+            CreateMap<Advertisement, AdDTO>()
+                .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.UserSkill.User.UserName))
+                .ForMember(dest => dest.SkillName, opt => opt.MapFrom(src => src.UserSkill.Skill.Name))
+                .ForMember(dest => dest.Mode, opt => opt.MapFrom(src => src.Mode.ToString()))
+                .ForMember(dest => dest.SkillId, opt => opt.MapFrom(src => src.UserSkill.SkillID))
+                .ForMember(dest => dest.UserId, opt => opt.MapFrom(src => src.UserSkill.UserID));
 
         }
     }
