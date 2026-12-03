@@ -12,13 +12,13 @@ namespace prog_ing_azrv.Server.Implementations.Repos
         {
             this.context = context;
         }
-        public async Task<ICollection<UserUser>> GetUserUserByUserIds(string userId)
+        public async Task<ICollection<UserUser>> GetUserUserByUserIdsAsync(string userId)
         {
             return await context.UserUser
                 .Where(uu => uu.FirstUserID == userId|| uu.SecondUserID == userId)
                 .ToListAsync();
         }
-        public Task<List<string>> GetFriendIdsAsync(string userId) =>
+        public Task<List<string>> GetFriendIdsAsyncAsync(string userId) =>
          context.Set<UserUser>().AsNoTracking()
         .Where(f => f.FirstUserID == userId)
         .Select(f => f.SecondUserID)

@@ -17,25 +17,30 @@ namespace prog_ing_azrv.Server.Implementations.Services
             this.mapper = mapper;
         }
 
-        public async Task AddUserSkill(UserSkillDTO userSkillDTO)
+        public async Task AddUserSkillAsync(UserSkillDTO userSkillDTO)
         {
             var user = await uow.Users.GetUserByUsername(userSkillDTO.UserUsername);
-            var skill = await uow.Skills.GetSkillWithDetailsByName(userSkillDTO.SkillName);
+            var skill = await uow.Skills.GetSkillWithDetailsByNameAsync(userSkillDTO.SkillName);
             UserSkill userSkill = new UserSkill()
             {
                 User = user,
                 Skill = skill
             };
-            await uow.UserSkills.AddUserSkill(userSkill);
+            await uow.UserSkills.AddUserSkillAsync(userSkill);
         }
 
         public async Task<ICollection<UserSkillDTO>> GetUserSkillByUserId(string userId)
         {
-            ICollection<UserSkill> userSkills = await uow.UserSkills.GetUserSkillByUserId(userId);
+            ICollection<UserSkill> userSkills = await uow.UserSkills.GetUserSkillByUserIdAsync(userId);
             return mapper.Map<ICollection<UserSkillDTO>>(userSkills);
         }
 
         public Task RemoveUserSkill(UserSkillDTO userSKillDto)
+        {
+            return Task.CompletedTask;
+        }
+
+        public Task UpdateUserSkillAsync(UserSkillDTO userSkillDTO)
         {
             return Task.CompletedTask;
         }

@@ -13,12 +13,12 @@ namespace prog_ing_azrv.Server.Implementations.Repos
             this.context = context;
         }
 
-        public async Task AddUserSkill(UserSkill userSkill)
+        public async Task AddUserSkillAsync(UserSkill userSkill)
         {
              await context.UserSkills.AddAsync(userSkill);
         }
 
-        public async Task<ICollection<UserSkill>> GetUserSkillByUserId(string userId)
+        public async Task<ICollection<UserSkill>> GetUserSkillByUserIdAsync(string userId)
         {
             return await context.UserSkills
                 .Where(us => us.UserID == userId)
@@ -26,12 +26,12 @@ namespace prog_ing_azrv.Server.Implementations.Repos
                 .ToListAsync();
         }
 
-        public Task RemoveUserSkill(UserSkill userSkill)
+        public Task RemoveUserSkillAsync(UserSkill userSkill)
         {
             context.Remove(userSkill);
             return Task.CompletedTask;
         }
-        public Task<List<UserSkill>> GetByUserIdAsync(string userId) =>
+        public Task<List<UserSkill>> GetUserSkillsByUserIdAsync(string userId) =>
     context.UserSkills.AsNoTracking().Where(s => s.UserID == userId).ToListAsync();
 
         public Task<bool> ExistsAsync(string userId, int skillId, int status) =>
@@ -50,6 +50,12 @@ namespace prog_ing_azrv.Server.Implementations.Repos
             context.UserSkills.Remove(userSkill);
             await context.SaveChangesAsync();
             return true;
+        }
+
+        public Task UpdateUserSkillAsync(UserSkill userSKill)
+        {
+            context.UserSkills.Update(userSKill);
+            return Task.CompletedTask;
         }
     }
 }

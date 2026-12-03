@@ -22,4 +22,9 @@ Endpointovi
 * Controller endpointovi - /api/[controller]/*
 
 1. Skills 
-...
+
+| Metoda  | Endpoint |  Authorize    | Opis
+|-------|-----|-------|-------| 
+| GET | api/skill/all  | User, Admin | Vraća sve vještine u aplikaciji |
+| POST   | api/skill/admin  |  Admin | Insert nove vještine |
+| DELETE|api/skill/admin/{id} | Admin | Brisanje postojeće vještine |

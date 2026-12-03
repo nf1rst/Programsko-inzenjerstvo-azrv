@@ -18,7 +18,7 @@ namespace prog_ing_azrv.Server.Implementations.Services
 
         public async Task<ICollection<UserUserDTO>> GetAllUserUserByUserIds(string userId)
         {
-            var userUser = await uow.UserUser.GetUserUserByUserIds(userId);
+            var userUser = await uow.UserUser.GetUserUserByUserIdsAsync(userId);
             return mapper.Map<ICollection<UserUserDTO>>(userUser);
         }
     }

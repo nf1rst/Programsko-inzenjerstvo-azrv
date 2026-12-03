@@ -4,7 +4,7 @@ namespace prog_ing_azrv.Server.Interfaces.Repos
 {
     public interface IUserUserRepo
     {
-        Task<ICollection<UserUser>> GetUserUserByUserIds(string userId);
-        Task<List<string>> GetFriendIdsAsync(string userId);
+        Task<ICollection<UserUser>> GetUserUserByUserIdsAsync(string userId);
+        Task<List<string>> GetFriendIdsAsyncAsync(string userId);
     }
 }
