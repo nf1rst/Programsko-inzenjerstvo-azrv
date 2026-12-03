@@ -57,5 +57,10 @@ namespace prog_ing_azrv.Server.Implementations.Repos
             context.UserSkills.Update(userSKill);
             return Task.CompletedTask;
         }
+
+        public async Task<ICollection<UserSkill>> GetAllAsync()
+        {
+            return await context.UserSkills.ToListAsync();
+        }
     }
 }

@@ -14,13 +14,13 @@ namespace prog_ing_azrv.Server.Implementations.Services
         }
         public async Task DeleteUser(string username)
         {
-            var user = await uow.Users.GetUserByUsername(username);
-            await uow.Users.DeleteUser(user);
+            var user = await uow.Users.GetUserByUsernameAsync(username);
+            await uow.Users.DeleteUserAsync(user);
         }
 
         public async Task<UserDTO> GetUserByUsername(string username)
         {
-            var user = await uow.Users.GetUserByUsername(username);
+            var user = await uow.Users.GetUserByUsernameAsync(username);
             UserDTO dto = new UserDTO() { Username = user.UserName, Bio = user.Bio };
             return dto;
         }
@@ -28,14 +28,14 @@ namespace prog_ing_azrv.Server.Implementations.Services
         public async Task InserUser(string username, string password, string bio)
         {
             var user  = new User() {  UserName = username, Bio = bio };
-            await uow.Users.InsertUser(user);
+            await uow.Users.InsertUserAsync(user);
         }
 
         public async Task UpdateUser(string userID,string newBio)
         {
-            User user = await uow.Users.GetUserByUserId(userID);
+            User user = await uow.Users.GetUserByUserIdAsync(userID);
             user.Bio= newBio;
-            await uow.Users.UpdateUser(user);
+            await uow.Users.UpdateUserAsync(user);
         }
     }
 }

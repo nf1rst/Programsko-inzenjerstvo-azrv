@@ -8,7 +8,7 @@ namespace prog_ing_azrv.Server.Interfaces.Repos
         Task DeleteSkillAsync(Skill skill);
         Task<ICollection<Skill>> GetAllSkillsWithCategoriesAsync();
         Task<Skill> GetSkillWithDetailsByNameAsync(string name);
-        Task<List<Skill>> GetAllAsyncAsync();
+        Task<List<Skill>> GetAllAsync();
         Task<bool> ExistsAsync(int id);
         Task<Skill?> GetByIdAsync(int id);
         Task<bool> NameExists(string name);

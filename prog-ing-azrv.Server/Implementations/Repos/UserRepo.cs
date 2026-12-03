@@ -13,28 +13,28 @@ namespace prog_ing_azrv.Server.Implementations.Repos
             this.context = context;
         }
 
-        public Task DeleteUser(User user)
+        public Task DeleteUserAsync(User user)
         {
             context.Remove(user);
             return Task.CompletedTask;
         }
 
-        public async Task<User> GetUserByUserId(string userId)
+        public async Task<User> GetUserByUserIdAsync(string userId)
         {
             return await context.Users.FirstOrDefaultAsync(u => u.Id == userId);
         }
 
-        public async Task<User> GetUserByUsername(string username)
+        public async Task<User> GetUserByUsernameAsync(string username)
         {
             return await context.Users.FirstOrDefaultAsync(u=>u.UserName==username);
         }
 
-        public async Task InsertUser(User user)
+        public async Task InsertUserAsync(User user)
         {
             await context.Users.AddAsync(user);
         }
 
-        public Task UpdateUser(User user)
+        public Task UpdateUserAsync(User user)
         {
             context.Users.Update(user);
             return Task.CompletedTask;
@@ -50,6 +50,11 @@ namespace prog_ing_azrv.Server.Implementations.Repos
             user.Bio = bio;
             await context.SaveChangesAsync();
             return true;
+        }
+
+        public async Task<ICollection<User>> GetAllAsync()
+        {
+            return await context.Users.OrderBy(u => u.UserName).ToListAsync();
         }
     }
 }

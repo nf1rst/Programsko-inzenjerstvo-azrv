@@ -19,7 +19,7 @@ namespace prog_ing_azrv.Server.Implementations.Services
 
         public async Task AddUserSkillAsync(UserSkillDTO userSkillDTO)
         {
-            var user = await uow.Users.GetUserByUsername(userSkillDTO.UserUsername);
+            var user = await uow.Users.GetUserByUsernameAsync(userSkillDTO.UserUsername);
             var skill = await uow.Skills.GetSkillWithDetailsByNameAsync(userSkillDTO.SkillName);
             UserSkill userSkill = new UserSkill()
             {

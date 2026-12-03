@@ -14,7 +14,7 @@ public class ProfileService(
         var user = await userRepo.GetByIdAsync(userId);
         if (user is null) return null;
 
-        var skillNames = (await skillRepo.GetAllAsyncAsync()).ToDictionary(s => s.Id, s => s.Name);
+        var skillNames = (await skillRepo.GetAllAsync()).ToDictionary(s => s.Id, s => s.Name);
         var userSkills = await userSkillRepo.GetUserSkillByUserIdAsync(userId);
 
         var friendIds = await friendRepo.GetFriendIdsAsyncAsync(userId);
@@ -37,7 +37,7 @@ public class ProfileService(
 
     public async Task<List<SkillDTO>> GetCatalogAsync()
     {
-        var skills = await skillRepo.GetAllAsyncAsync();
+        var skills = await skillRepo.GetAllAsync();
         return skills.Select(s => new SkillDTO { Id = s.Id, Name = s.Name }).ToList();
     }
 
