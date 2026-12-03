@@ -9,7 +9,7 @@ namespace prog_ing_azrv.Server.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles ="User, Admin")]
+    //[Authorize(Roles ="User, Admin")]
     public class SkillController : ControllerBase
     {
         private readonly ISkillService SkillService;

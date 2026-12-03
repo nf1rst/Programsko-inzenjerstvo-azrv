@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.EntityFrameworkCore;
@@ -63,6 +64,29 @@ app.MapGroup("/api/auth").MapIdentityApi<User>()
        return result;
    });
 
+app.MapPost("/api/auth/register", async (RegisterRequest request, UserManager<User> userManager, IUserStore<User> userStore) =>
+{
+    var emailStore = (IUserEmailStore<User>)userStore;
+    var user = new User();
+
+    await userStore.SetUserNameAsync(user, request.Email, CancellationToken.None);
+    await emailStore.SetEmailAsync(user, request.Email, CancellationToken.None);
+
+    var createResult = await userManager.CreateAsync(user, request.Password);
+    if (!createResult.Succeeded)
+    {
+        return Results.ValidationProblem(createResult.Errors.ToDictionary(e => e.Code, e => new[] { e.Description }));
+    }
+    var roleResult = await userManager.AddToRoleAsync(user, "User");
+    if (!roleResult.Succeeded)
+    {
+        return Results.Problem("User created, but assigning the role 'User' failed");
+    }
+    return Results.Ok();
+});
+
+app.MapIdentityApi<User>();
+
 app.MapControllers();
 
 
@@ -73,7 +97,6 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-
 
 app.MapFallbackToFile("/index.html");
 
