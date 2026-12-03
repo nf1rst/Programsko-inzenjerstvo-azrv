@@ -62,5 +62,10 @@ namespace prog_ing_azrv.Server.Implementations.Repos
         {
             return await context.UserSkills.ToListAsync();
         }
+
+        public async Task<UserSkill> GetUserSkillByUserIdAndSkillId(string userId, int skillId)
+        {
+            return await context.UserSkills.FirstOrDefaultAsync(us => us.UserID == userId && us.SkillID == skillId);
+        }
     }
 }

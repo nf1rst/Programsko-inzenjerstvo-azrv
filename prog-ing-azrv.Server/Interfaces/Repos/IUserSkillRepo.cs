@@ -12,6 +12,7 @@ namespace prog_ing_azrv.Server.Interfaces.Repos
         Task<bool> DeleteAsync(int id, string userId);
         Task UpdateUserSkillAsync(UserSkill userSKill);
         Task<ICollection<UserSkill>> GetAllAsync();
+        Task<UserSkill> GetUserSkillByUserIdAndSkillId(string userId, int skillId);
 
     }
 }

@@ -16,6 +16,19 @@ namespace prog_ing_azrv.Server.Implementations.Repos
             this.context = context;
             this.mapper = mapper;
         }
+
+        public async Task<Advertisement> CreateAsync(Advertisement ad)
+        {
+            await context.Advertisement.AddAsync(ad);
+            return ad; 
+        }
+
+        public Task DeleteAsync(Advertisement ad)
+        {
+            context.Advertisement.Remove(ad);
+            return Task.CompletedTask;
+        }
+
         public Task<List<Advertisement>> GetActiveAsync(int? skillId, ExhangeMode? mode)
         {
             var query= context.Advertisement
@@ -26,6 +39,11 @@ namespace prog_ing_azrv.Server.Implementations.Repos
             if (mode.HasValue) query = query.Where(a => a.Mode == mode.Value);
 
             return query.OrderByDescending(a => a.CreatedAt).ToListAsync();
+        }
+
+        public async Task<Advertisement> GetByIdAsync(int id)
+        {
+            return await context.Advertisement.FirstOrDefaultAsync(a=>a.Id == id);
         }
     }
 }
