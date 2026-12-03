@@ -4,18 +4,18 @@
 
 ## Vrsta promijene
 
-- [ ] New feature
+- [ ] Novi feature
 - [ ] Bug fix
-- [ ] Refactoring (no functional changes)
-- [ ] Documentation update
+- [ ] Refaktoriranje (ponašanje ostaje isto/nema funckionalnih promjena)
+- [ ] Promjena dokumentacije
 
-## Promijene na kodu
+## Promjene na kodu
 -
 
 
 ## Provjera 
 
-- [ ] Lokalno build radi
+- [ ] Build radi lokalno
 - [ ] Aplikacija se ponaša očekivano
 - [ ] Editirana dokumentacija
 

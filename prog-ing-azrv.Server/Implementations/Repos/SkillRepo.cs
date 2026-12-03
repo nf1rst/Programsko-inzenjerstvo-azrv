@@ -34,7 +34,7 @@ namespace prog_ing_azrv.Server.Implementations.Repos
         {
             await context.Skills.AddAsync(skill);
         }
-        public Task<List<Skill>> GetAllAsyncAsync() => context.Skills.AsNoTracking().ToListAsync();
+        public Task<List<Skill>> GetAllAsync() => context.Skills.AsNoTracking().ToListAsync();
 
         public Task<bool> ExistsAsync(int id) => context.Skills.AnyAsync(s => s.Id == id);
 

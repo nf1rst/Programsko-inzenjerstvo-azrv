@@ -11,5 +11,7 @@ namespace prog_ing_azrv.Server.Interfaces.Repos
         Task AddAsync(UserSkill userSkill);
         Task<bool> DeleteAsync(int id, string userId);
         Task UpdateUserSkillAsync(UserSkill userSKill);
+        Task<ICollection<UserSkill>> GetAllAsync();
+
     }
 }
