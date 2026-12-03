@@ -21,16 +21,52 @@ Endpointovi
 
 * Controller endpointovi - /api/[controller]/*
 
-1. Skill Controller
+### 1. Skill Controller
 
 | Metoda  | Endpoint |  Authorize    | Opis
 |-------|-----|-------|-------| 
 | GET | api/skill/all  | User, Admin | Vraća sve vještine u aplikaciji |
-| POST   | api/skill/admin  |  Admin | Insert nove vještine |
-| DELETE|api/skill/admin/{id} | Admin | Brisanje postojeće vještine |
+| POST   | api/skill/create  |  Admin | Insert nove vještine |
+| DELETE|api/skill/delete/{id} | Admin | Brisanje postojeće vještine |
 
-2. Admin Contoller
+### 2. Admin Contoller
 
 | Metoda  | Endpoint |  Authorize    | Opis
 |-------|-----|-------|-------| 
 | GET | api/admin/users  |  Admin | Vraća sve korisnike u aplikaciji  te listu njihovih vještina|
+
+### 3. Advertisement Controller 
+
+| Metoda  | Endpoint |  Authorize    | Opis
+|-------|-----|-------|-------| 
+| GET | api/advertisement/active  | User, Admin | Vraća sve aktivne oglase sortirane padajuće po datumu nastanka |
+| GET   | api/advertisement/search  |  User, Admin | Vraća sve aktivne oglase po skillId i mode  |
+| POST | api/advertisement/create | User, Admin | Stvaranje oglasa |
+| DELETE | api/advertisement/delete | User, Admin | Brisanje oglasa |
+
+### 4. SkillCategory Controller
+
+| Metoda  | Endpoint |  Authorize    | Opis
+|-------|-----|-------|-------| 
+| GET | api/skillCategory/all  | User, Admin | Vraća sve kategorija vještina |
+| POST   | api/skillCategory/create  |   Admin | Stvaranje novih kategorija vještina  |
+| PUT | api/skillCategory/update | Admin | Update kategorije vještina |
+| DELETE | api/skillCategory/delete |  Admin | Brisanje kategorija vještina |
+
+### 5. Skill Controller
+
+| Metoda  | Endpoint |  Authorize    | Opis
+|-------|-----|-------|-------| 
+| GET | api/skill/all  | User, Admin | Vraća sve vještine |
+| POST   | api/skill/create  |   Admin | Stvaranje novih vještina  |
+| PUT | api/skill/update | Admin | Update vještine |
+| DELETE | api/skill/delete |  Admin | Brisanje vještine |
+
+### 6. UserSkill Controller 
+
+| Metoda  | Endpoint |  Authorize    | Opis
+|-------|-----|-------|-------| 
+| GET | api/userSkill/mine  | User, Admin | Vraća sve vještine vezane uz određenog korisnika |
+| POST   | api/userSkill  |   User, Admin | Dodavanje vještina u profil korisnika  |
+| PUT | api/skill/update | Admin | Update vještine |
+| DELETE | api/skill/{id} |  User, Admin | Brisanje vještina iz profila korisnika |

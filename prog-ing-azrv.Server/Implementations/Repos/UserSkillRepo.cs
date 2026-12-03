@@ -18,7 +18,7 @@ namespace prog_ing_azrv.Server.Implementations.Repos
              await context.UserSkills.AddAsync(userSkill);
         }
 
-        public async Task<ICollection<UserSkill>> GetUserSkillByUserIdAsync(string userId)
+        public async Task<ICollection<UserSkill>> GetUserSkillsByUserIdAsync(string userId)
         {
             return await context.UserSkills
                 .Where(us => us.UserID == userId)
@@ -31,8 +31,6 @@ namespace prog_ing_azrv.Server.Implementations.Repos
             context.Remove(userSkill);
             return Task.CompletedTask;
         }
-        public Task<List<UserSkill>> GetUserSkillsByUserIdAsync(string userId) =>
-    context.UserSkills.AsNoTracking().Where(s => s.UserID == userId).ToListAsync();
 
         public Task<bool> ExistsAsync(string userId, int skillId, int status) =>
             context.UserSkills.AnyAsync(s => s.UserID == userId && s.SkillID == skillId && s.WantedStatusId == status);
@@ -62,5 +60,12 @@ namespace prog_ing_azrv.Server.Implementations.Repos
         {
             return await context.UserSkills.ToListAsync();
         }
+
+        public async Task<UserSkill> GetUserSkillByUserIdAndSkillId(string userId, int skillId)
+        {
+            return await context.UserSkills.FirstOrDefaultAsync(us => us.UserID == userId && us.SkillID == skillId);
+        }
+        public async Task<UserSkill?> GetByIdForUserAsync(int id, string userId) 
+            =>await context.UserSkills.FirstOrDefaultAsync(s => s.Id == id && s.UserID == userId);
     }
 }

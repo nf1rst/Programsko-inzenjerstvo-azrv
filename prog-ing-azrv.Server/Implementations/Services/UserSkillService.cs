@@ -17,32 +17,48 @@ namespace prog_ing_azrv.Server.Implementations.Services
             this.mapper = mapper;
         }
 
-        public async Task AddUserSkillAsync(UserSkillDTO userSkillDTO)
+        public async Task<List<UserSkillDTO>> GetMineAsync(string userId)
         {
-            var user = await uow.Users.GetUserByUsernameAsync(userSkillDTO.UserUsername);
-            var skill = await uow.Skills.GetSkillWithDetailsByNameAsync(userSkillDTO.SkillName);
-            UserSkill userSkill = new UserSkill()
+            var names = (await uow.Skills.GetAllAsync()).ToDictionary(s => s.Id, s => s.Name);
+            var mine = await uow.UserSkills.GetUserSkillsByUserIdAsync(userId);
+
+            return mine.Select(us => new UserSkillDTO
             {
-                User = user,
-                Skill = skill
-            };
-            await uow.UserSkills.AddUserSkillAsync(userSkill);
+                Id = us.Id,
+                SkillId = us.SkillID,
+                SkillName = names.GetValueOrDefault(us.SkillID, ""),
+                Status = us.WantedStatusId,
+                Level = us.SkillLevelID
+            }).ToList();
         }
 
-        public async Task<ICollection<UserSkillDTO>> GetUserSkillByUserId(string userId)
+        public async Task<UserSkillResult> AddAsync(string userId, AddUserSkillDTO dto)
         {
-            ICollection<UserSkill> userSkills = await uow.UserSkills.GetUserSkillByUserIdAsync(userId);
-            return mapper.Map<ICollection<UserSkillDTO>>(userSkills);
+            if (dto.Status is not (1 or 2) || dto.Level is < 1 or > 3 || !await uow.Skills.ExistsAsync(dto.SkillId))
+                return UserSkillResult.Invalid;
+
+            if (await uow.UserSkills.ExistsAsync(userId, dto.SkillId, dto.Status))
+                return UserSkillResult.Duplicate;
+
+            await uow.UserSkills.AddUserSkillAsync(new UserSkill
+            {
+                UserID = userId,
+                SkillID = dto.SkillId,
+                WantedStatusId = dto.Status,
+                SkillLevelID = dto.Level
+            });
+            await uow.SaveChangesAsync();
+            return UserSkillResult.Success;
         }
 
-        public Task RemoveUserSkill(UserSkillDTO userSKillDto)
+        public async Task<UserSkillResult> RemoveAsync(string userId, int userSkillId)
         {
-            return Task.CompletedTask;
-        }
+            var userSkill = await uow.UserSkills.GetByIdForUserAsync(userSkillId, userId);
+            if (userSkill is null) return UserSkillResult.NotFound;
 
-        public Task UpdateUserSkillAsync(UserSkillDTO userSkillDTO)
-        {
-            return Task.CompletedTask;
+            await uow.UserSkills.RemoveUserSkillAsync(userSkill);
+            await uow.SaveChangesAsync();
+            return UserSkillResult.Success;
         }
     }
 }

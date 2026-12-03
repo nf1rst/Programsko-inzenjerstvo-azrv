@@ -11,6 +11,8 @@ namespace prog_ing_azrv.Server.Extensions
             services.AddScoped<IUserRepo, UserRepo>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<ISkillRepo, SkillRepo>();
+            services.AddScoped<IAdvertisementRepo, AdvertisementRepo>();
+            services.AddScoped<ISkillCategoryRepo, SkillCategoryRepo>();
 
             services.AddScoped<IUserSkillRepo, UserSkillRepo>();
             services.AddScoped<IUserUserRepo, UserUserRepo>();

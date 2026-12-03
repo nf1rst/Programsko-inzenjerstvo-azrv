@@ -15,7 +15,7 @@ public class ProfileService(
         if (user is null) return null;
 
         var skillNames = (await skillRepo.GetAllAsync()).ToDictionary(s => s.Id, s => s.Name);
-        var userSkills = await userSkillRepo.GetUserSkillByUserIdAsync(userId);
+        var userSkills = await userSkillRepo.GetUserSkillsByUserIdAsync(userId);
 
         var friendIds = await friendRepo.GetFriendIdsAsyncAsync(userId);
         var friends = await userRepo.GetByIdsAsync(friendIds);

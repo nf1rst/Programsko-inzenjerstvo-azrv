@@ -25,7 +25,7 @@ namespace prog_ing_azrv.Server.Controllers
         }
 
         [Authorize(Roles ="Admin")]
-        [HttpPost("admin")]
+        [HttpPost("create")]
         public async Task<IActionResult> CreateSkill(ManipulateSkillDTO dto)
         {
             var result = await SkillService.CreateSkillAsync(dto);
@@ -42,7 +42,7 @@ namespace prog_ing_azrv.Server.Controllers
         }
 
         [Authorize(Roles ="Admin")]
-        [HttpDelete("admin/{id:int}")]
+        [HttpDelete("delete")]
         public async Task<IActionResult> DeleteSkill(int id)
         {
             return await SkillService.DeleteSkillByIdAsync(id) ? NoContent() : NotFound();

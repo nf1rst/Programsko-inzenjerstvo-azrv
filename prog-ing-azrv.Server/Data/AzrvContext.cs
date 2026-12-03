@@ -15,7 +15,8 @@ namespace prog_ing_azrv.Server.Data
         public DbSet<User> Users{ get; set; }
         public DbSet<UserSkill> UserSkills { get; set; }
         public DbSet<UserUser> UserUser{ get; set; }
-
+        public DbSet<Advertisement>Advertisement{ get; set; }
+        public DbSet<SkillCategory> SkillCategory{ get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -61,6 +62,11 @@ namespace prog_ing_azrv.Server.Data
                 .WithMany(fs => fs.UserUser)
                 .HasForeignKey(uu => uu.FriendhipStatusID);
 
+
+            builder.Entity<Advertisement>()
+                .HasOne(a => a.UserSkill)
+                .WithMany(us => us.Advertisments)
+                .HasForeignKey(a => a.UserSkillId);
      
             //////////////////////// ENUM INSERTION ////////////////////////
             builder.Entity<FriendshipStatus>()
@@ -81,6 +87,13 @@ namespace prog_ing_azrv.Server.Data
                 new SkillLevel() { Id=1, Name="Beginner"},
                 new SkillLevel() { Id=2, Name="Intermediate"},
                 new SkillLevel() { Id=3, Name="Pro"}
+                );
+
+            builder.Entity<AdvertisementStatus>()
+                .HasData(
+                new AdvertisementStatus() { Id = 1, Name = "Active" },
+                new AdvertisementStatus() { Id = 2, Name = "Paused" },
+                new AdvertisementStatus() { Id = 3, Name = "Inactive" }
                 );
         }
     }

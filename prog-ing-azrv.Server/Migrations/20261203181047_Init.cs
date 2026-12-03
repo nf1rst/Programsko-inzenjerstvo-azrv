@@ -14,6 +14,19 @@ namespace prog_ing_azrv.Server.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
+                name: "AdvertisementStatus",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Name = table.Column<string>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AdvertisementStatus", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "AspNetRoles",
                 columns: table => new
                 {
@@ -304,6 +317,45 @@ namespace prog_ing_azrv.Server.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "Advertisement",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Description = table.Column<string>(type: "TEXT", nullable: false),
+                    Mode = table.Column<int>(type: "INTEGER", nullable: false),
+                    UserSkillId = table.Column<int>(type: "INTEGER", nullable: false),
+                    AdStatus = table.Column<int>(type: "INTEGER", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    AdvertisementStatusId = table.Column<int>(type: "INTEGER", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Advertisement", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Advertisement_AdvertisementStatus_AdvertisementStatusId",
+                        column: x => x.AdvertisementStatusId,
+                        principalTable: "AdvertisementStatus",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_Advertisement_UserSkills_UserSkillId",
+                        column: x => x.UserSkillId,
+                        principalTable: "UserSkills",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.InsertData(
+                table: "AdvertisementStatus",
+                columns: new[] { "Id", "Name" },
+                values: new object[,]
+                {
+                    { 1, "Active" },
+                    { 2, "Paused" },
+                    { 3, "Inactive" }
+                });
+
             migrationBuilder.InsertData(
                 table: "FriendshipStatus",
                 columns: new[] { "Id", "Name" },
@@ -332,6 +384,16 @@ namespace prog_ing_azrv.Server.Migrations
                     { 1, "Want" },
                     { 2, "Offer" }
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Advertisement_AdvertisementStatusId",
+                table: "Advertisement",
+                column: "AdvertisementStatusId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Advertisement_UserSkillId",
+                table: "Advertisement",
+                column: "UserSkillId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
@@ -415,6 +477,9 @@ namespace prog_ing_azrv.Server.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "Advertisement");
+
+            migrationBuilder.DropTable(
                 name: "AspNetRoleClaims");
 
             migrationBuilder.DropTable(
@@ -430,13 +495,22 @@ namespace prog_ing_azrv.Server.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "UserSkills");
-
-            migrationBuilder.DropTable(
                 name: "UserUser");
 
             migrationBuilder.DropTable(
+                name: "AdvertisementStatus");
+
+            migrationBuilder.DropTable(
+                name: "UserSkills");
+
+            migrationBuilder.DropTable(
                 name: "AspNetRoles");
+
+            migrationBuilder.DropTable(
+                name: "FriendshipStatus");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUsers");
 
             migrationBuilder.DropTable(
                 name: "SkillLevel");
@@ -446,12 +520,6 @@ namespace prog_ing_azrv.Server.Migrations
 
             migrationBuilder.DropTable(
                 name: "WantedStatus");
-
-            migrationBuilder.DropTable(
-                name: "AspNetUsers");
-
-            migrationBuilder.DropTable(
-                name: "FriendshipStatus");
 
             migrationBuilder.DropTable(
                 name: "SkillCategory");

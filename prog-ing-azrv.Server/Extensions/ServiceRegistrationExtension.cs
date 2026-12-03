@@ -1,4 +1,5 @@
 ﻿using prog_ing_azrv.Server.Implementations.Services;
+using prog_ing_azrv.Server.Interfaces.Repos;
 using prog_ing_azrv.Server.Interfaces.Services;
 using System.Runtime.CompilerServices;
 
@@ -11,9 +12,12 @@ namespace prog_ing_azrv.Server.Extensions
             services.AddScoped<IUserSErvice, UserService>();
             services.AddScoped<ISkillService, SkillService>();
             services.AddScoped<IAdminService, AdminService>();
+            services.AddScoped<IAdvertisementService, AdvertisementService>();
+            services.AddScoped<ISkillCategoryService, SkillCategoryService>();
 
             services.AddScoped<IUserSkillService, UserSkillService>();
             services.AddScoped<IUserUserService, UserUserService>();
+
 
             services.AddScoped<IProfileService, ProfileService>();
             return services;
