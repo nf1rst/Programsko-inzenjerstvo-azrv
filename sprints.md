@@ -1,5 +1,8 @@
-# Cilj sprinta
+# Cilj sprinta 1
 Uspostaviti slojevite backend arhitekturu (kontroler -> servis -> repo -> DBContext), implementirati autentifikaciju i autorizaciju korisnika te isporučiti prvi upotrebljivi korisnički tok: registracija, prijava i stranica pregleda profila
+
+# Cilj sprinta 2 
+Omogućiti korisnicima dodavanje novih vještina u profile, omogućiti adminu dodavanje novih vještina i kategorija vještina za korisnike, omogućiti adminu pregled svih korisnika i njihovih vještina, omogućiti korisnicima pregled postojećih oglasa
 
 ## Definition of Ready
 
