@@ -11,7 +11,7 @@ using prog_ing_azrv.Server.Data;
 namespace prog_ing_azrv.Server.Migrations
 {
     [DbContext(typeof(AzrvContext))]
-    [Migration("20261201204302_Init")]
+    [Migration("20261203111512_Init")]
     partial class Init
     {
         /// <inheritdoc />

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using prog_ing_azrv.Server.Data;
@@ -23,20 +24,20 @@ builder.Services.RegisterServiceAbstractions();
 
 builder.Services.AddAuthorization();
 
-//builder.Services.AddIdentityApiEndpoints<User>().AddEntityFrameworkStores<AzrvContext>();
-//for the built in jwt token generationfrom MapIdentityApi
-
-
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
 
 builder.Services.AddIdentityApiEndpoints<User>(o => o.Password.RequiredLength = 5)
+    .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<AzrvContext>();
 
 var app = builder.Build();
 
 app.UseHttpsRedirection();
 
-app.MapGroup("/api/auth").MapIdentityApi<User>();
+await app.SeedRolesAndAdminAsync();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapPost("/api/auth/logout", async (SignInManager<User> signInmanager) =>
 {
@@ -44,15 +45,30 @@ app.MapPost("/api/auth/logout", async (SignInManager<User> signInmanager) =>
     return Results.Ok();
 }).RequireAuthorization();
 
-app.UseAuthentication();
-app.UseAuthorization();
+app.MapGroup("/api/auth").MapIdentityApi<User>()
+   .AddEndpointFilter(async (ctx, next) =>
+   {
+       var result = await next(ctx);
+
+       if (ctx.HttpContext.Request.Path.Value!.EndsWith("/register", StringComparison.OrdinalIgnoreCase))
+       {
+           var request = ctx.Arguments.OfType<RegisterRequest>().First();
+           var userManager = ctx.HttpContext.RequestServices.GetRequiredService<UserManager<User>>();
+           var user = await userManager.FindByEmailAsync(request.Email);
+
+           if (user is not null && !await userManager.IsInRoleAsync(user, "User"))
+               await userManager.AddToRoleAsync(user, "User");
+       }
+
+       return result;
+   });
+
 app.MapControllers();
 
 
 app.UseDefaultFiles();
 app.MapStaticAssets();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

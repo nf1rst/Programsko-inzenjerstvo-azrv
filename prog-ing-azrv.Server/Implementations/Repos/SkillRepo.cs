@@ -12,20 +12,20 @@ namespace prog_ing_azrv.Server.Implementations.Repos
         {
             this.context = context;
         }
-        public Task DeleteSkill(Skill skill)
+        public Task DeleteSkillAsync(Skill skill)
         {
             context.Remove(skill);
             return Task.CompletedTask;
         }
 
-        public async Task<ICollection<Skill>> GetAllSkillsWithCategories()
+        public async Task<ICollection<Skill>> GetAllSkillsWithCategoriesAsync()
         {
             return await context.Skills
                 .Include(s => s.SkillCategory)
                 .ToListAsync();
         }
 
-        public async Task<Skill> GetSkillWithDetailsByName(string name)
+        public async Task<Skill> GetSkillWithDetailsByNameAsync(string name)
         {
             return await context.Skills.FirstOrDefaultAsync(s => s.Name == name);
         }
@@ -34,8 +34,23 @@ namespace prog_ing_azrv.Server.Implementations.Repos
         {
             await context.Skills.AddAsync(skill);
         }
-        public Task<List<Skill>> GetAllAsync() => context.Skills.AsNoTracking().ToListAsync();
+        public Task<List<Skill>> GetAllAsyncAsync() => context.Skills.AsNoTracking().ToListAsync();
 
         public Task<bool> ExistsAsync(int id) => context.Skills.AnyAsync(s => s.Id == id);
+
+        public async Task<Skill?> GetByIdAsync(int id)
+        {
+            return await context.Skills.FirstOrDefaultAsync(s => s.Id == id);
+        }
+
+        public async Task<bool> NameExists(string name)
+        {
+            return await context.Skills.AnyAsync(s => s.Name == name.ToLower());
+        }
+
+        public Task<bool> CategoryExistsAsync(int categoryId)
+        {
+            return context.Set<SkillCategory>().AnyAsync(sc => sc.Id == categoryId);
+        }
     }
 }
