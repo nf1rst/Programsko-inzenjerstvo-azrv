@@ -13,6 +13,7 @@ namespace prog_ing_azrv.Server.Extensions
             services.AddScoped<ISkillService, SkillService>();
             services.AddScoped<IAdminService, AdminService>();
             services.AddScoped<IAdvertisementService, AdvertisementService>();
+            services.AddScoped<ISkillCategoryService, SkillCategoryService>();
 
             services.AddScoped<IUserSkillService, UserSkillService>();
             services.AddScoped<IUserUserService, UserUserService>();

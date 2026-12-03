@@ -7,6 +7,7 @@
         public IUserSkillRepo UserSkills { get; }
         public IUserUserRepo UserUser{ get;}
         public IAdvertisementRepo Advertisements{ get; }
+        public ISkillCategoryRepo SkillCategories{ get; }
         Task<int> SaveChangesAsync();
     }
 }

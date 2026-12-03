@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using prog_ing_azrv.Server.DTOs.Advertisements;
+using prog_ing_azrv.Server.DTOs.SkillCategory;
 using prog_ing_azrv.Server.DTOs.Skills;
 using prog_ing_azrv.Server.DTOs.UserSkill;
 using prog_ing_azrv.Server.DTOs.UserUser;
@@ -34,6 +35,7 @@ namespace prog_ing_azrv.Server.Mapper
                 .ForMember(dest => dest.SkillId, opt => opt.MapFrom(src => src.UserSkill.SkillID))
                 .ForMember(dest => dest.UserId, opt => opt.MapFrom(src => src.UserSkill.UserID));
 
+            CreateMap<SkillCategory, SkillCategoryDTO>();
         }
     }
 }
