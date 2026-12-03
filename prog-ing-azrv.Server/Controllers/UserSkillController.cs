@@ -1,14 +1,14 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using prog_ing_azrv.Server.DTOs.UserSkill;
-using prog_ing_azrv.Server.Interfaces.Repos;
 using prog_ing_azrv.Server.Interfaces.Services;
-using System.Runtime.InteropServices;
+using System.Security.Claims;
 
 namespace prog_ing_azrv.Server.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "User,Admin")]
     public class UserSkillController : ControllerBase
     {
         private readonly IUserSkillService userSkillService;
@@ -17,30 +17,36 @@ namespace prog_ing_azrv.Server.Controllers
             this.userSkillService = userSkillService;
         }
 
-        [HttpGet("/{userId}")]
-        public async Task<IActionResult> GetUserSkillsByUserId(string userId)
+        private string? UserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        [HttpGet("mine")]
+        public async Task<IActionResult> GetMine()
         {
-            var result = await userSkillService.GetUserSkillByUserId(userId);
-            if(result is null) return BadRequest(result);
-            return Ok(result);
+            if (UserId is null) return Unauthorized();
+            return Ok(await userSkillService.GetMineAsync(UserId));
         }
 
-        [HttpPost("/{userID}/skills/add")]
-        public async Task<IActionResult> AddUserSkill(UserSkillDTO userSkillDto)
+        [HttpPost]
+        public async Task<IActionResult> Add(AddUserSkillDTO dto)
         {
-            await userSkillService.AddUserSkillAsync(userSkillDto);
-            return Created();
+            if (UserId is null) return Unauthorized();
+
+            var result = await userSkillService.AddAsync(UserId, dto);
+            return result switch
+            {
+                UserSkillResult.Success => Created(),
+                UserSkillResult.Duplicate => Conflict("You already have this skill on that list."),
+                _ => BadRequest("Pick an existing skill, a valid status and a level from 1 to 3.")
+            };
         }
-        [HttpDelete("/{userId}/skills/delete")]
-        public async Task<IActionResult> DeleteUserSkill(UserSkillDTO userSkillDto)
+
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Remove(int id)
         {
-            await userSkillService.RemoveUserSkill(userSkillDto);
-            return NoContent();
-        }
-        [HttpPut("/{userId}/skills/{skillId}")]
-        public async Task<IActionResult> UpdateUserSkill(UserSkillDTO userSkillDto)
-        {
-            return Ok();
+            if (UserId is null) return Unauthorized();
+
+            var result = await userSkillService.RemoveAsync(UserId, id);
+            return result == UserSkillResult.Success ? NoContent() : NotFound();
         }
     }
 }

@@ -6,10 +6,9 @@ namespace prog_ing_azrv.Server.DTOs.UserSkill
     public class UserSkillDTO
     {
         public int Id { get; set; }
-        public string SkillName{ get; set; }
-        public string UserUsername{ get; set; }
-        public string SkillLevel{ get; set; }
-        public string Status{ get; set; }
-        public string WantedStatus { get; set; }
+        public int SkillId { get; set; }
+        public string SkillName { get; set; } = "";
+        public int Status { get; set; }
+        public int Level { get; set; }
     }
 }

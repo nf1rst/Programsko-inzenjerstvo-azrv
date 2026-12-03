@@ -18,7 +18,7 @@ namespace prog_ing_azrv.Server.Controllers
         public async Task<IActionResult> GetAll() => Ok(await skillCategoryService.GetAllAsync());
 
         [Authorize(Roles ="Admin")]
-        [HttpPost("/create")]
+        [HttpPost("create")]
         public async Task<IActionResult> Create(ManipulateSkillCategoryDTO dto)
         {
             await skillCategoryService.CreateAsync(dto);
