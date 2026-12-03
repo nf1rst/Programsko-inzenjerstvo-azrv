@@ -1,5 +1,4 @@
-# Naslov 
-Azrv - Aplikacija za razmjenu vještina
+# Azrv - Aplikacija za razmjenu vještina
 
 ## Start aplikacije 
 
