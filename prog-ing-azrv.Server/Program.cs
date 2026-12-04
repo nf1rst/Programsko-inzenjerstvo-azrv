@@ -7,6 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 using prog_ing_azrv.Server.Data;
 using prog_ing_azrv.Server.Extensions;
 using prog_ing_azrv.Server.Mapper;
+using prog_ing_azrv.Server.Middleware;
 using prog_ing_azrv.Server.Models;
 using System.Text;
 
@@ -80,6 +81,8 @@ app.MapPost("/api/auth/signup", async (RegisterRequest request, UserManager<User
 });
 
 app.MapIdentityApi<User>();
+
+app.UseMiddleware<ExceptionHandlingMiddlware>();
 
 app.MapControllers();
 
