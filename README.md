@@ -66,6 +66,15 @@ Endpointovi
 | Metoda  | Endpoint |  Authorize    | Opis
 |-------|-----|-------|-------| 
 | GET | api/userSkill/mine  | User, Admin | Vraća sve vještine vezane uz određenog korisnika |
-| POST   | api/userSkill  |   User, Admin | Dodavanje vještina u profil korisnika  |
+| POST   | api/userSkill/create  |   User, Admin | Dodavanje vještina u profil korisnika  |
 | PUT | api/skill/update | Admin | Update vještine |
 | DELETE | api/skill/{id} |  User, Admin | Brisanje vještina iz profila korisnika |
+
+## 7. Location Controller 
+| Metoda  | Endpoint |  Authorize    | Opis
+|-------|-----|-------|-------| 
+| GET | api/location/all  | User, Admin | Vraća sve dostupne lokacije  |
+| POST   | api/location/create  |   User, Admin | Stvaranje nove lokacije  |
+| GET | api/location/{id} | User, Admin | Dohvat lokacije po ID vrijednosti |
+| DELETE | api/skill/delete |  User, Admin | Brisanje lokacije |
+| PUT | api/skill/update |  User, Admin | Update lokacije |

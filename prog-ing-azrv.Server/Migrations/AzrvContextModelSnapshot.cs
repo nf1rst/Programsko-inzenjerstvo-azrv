@@ -164,7 +164,13 @@ namespace prog_ing_azrv.Server.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("LocationId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("Mode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("RequestStatus")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("UserSkillId")
@@ -173,6 +179,8 @@ namespace prog_ing_azrv.Server.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AdvertisementStatusId");
+
+                    b.HasIndex("LocationId");
 
                     b.HasIndex("UserSkillId");
 
@@ -297,6 +305,24 @@ namespace prog_ing_azrv.Server.Migrations
                             Id = 2,
                             Name = "Offer"
                         });
+                });
+
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.Location", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Location");
                 });
 
             modelBuilder.Entity("prog_ing_azrv.Server.Models.M2N.UserSkill", b =>
@@ -522,11 +548,19 @@ namespace prog_ing_azrv.Server.Migrations
                         .WithMany("Advertisments")
                         .HasForeignKey("AdvertisementStatusId");
 
+                    b.HasOne("prog_ing_azrv.Server.Models.Location", "Location")
+                        .WithMany("Advertisements")
+                        .HasForeignKey("LocationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("prog_ing_azrv.Server.Models.M2N.UserSkill", "UserSkill")
                         .WithMany("Advertisments")
                         .HasForeignKey("UserSkillId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Location");
 
                     b.Navigation("UserSkill");
                 });
@@ -620,6 +654,11 @@ namespace prog_ing_azrv.Server.Migrations
             modelBuilder.Entity("prog_ing_azrv.Server.Models.Enums.WantedStatus", b =>
                 {
                     b.Navigation("UserSkill");
+                });
+
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.Location", b =>
+                {
+                    b.Navigation("Advertisements");
                 });
 
             modelBuilder.Entity("prog_ing_azrv.Server.Models.M2N.UserSkill", b =>

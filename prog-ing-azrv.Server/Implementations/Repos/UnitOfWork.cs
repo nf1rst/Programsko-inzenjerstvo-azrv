@@ -14,6 +14,8 @@ namespace prog_ing_azrv.Server.Implementations.Repos
         public IAdvertisementRepo Advertisements { get ; }
         public ISkillCategoryRepo SkillCategories { get; }
 
+        public ILocationRepo Locations { get; }
+
         public UnitOfWork(
             AzrvContext context,
             IUserRepo users,
@@ -21,7 +23,8 @@ namespace prog_ing_azrv.Server.Implementations.Repos
             IUserSkillRepo userSkills,
             IUserUserRepo userUser,
             IAdvertisementRepo advertisements,
-            ISkillCategoryRepo skillCategories
+            ISkillCategoryRepo skillCategories,
+            ILocationRepo locations
             )
         {
             this.context = context;
@@ -31,6 +34,7 @@ namespace prog_ing_azrv.Server.Implementations.Repos
             this.UserUser = userUser;
             this.Advertisements = advertisements;
             this.SkillCategories= skillCategories;
+            this.Locations = locations;
         }
         public void Dispose()
         {

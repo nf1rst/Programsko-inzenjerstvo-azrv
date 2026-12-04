@@ -26,7 +26,7 @@ namespace prog_ing_azrv.Server.Controllers
             return Ok(await userSkillService.GetMineAsync(UserId));
         }
 
-        [HttpPost]
+        [HttpPost("create")]
         public async Task<IActionResult> Add(AddUserSkillDTO dto)
         {
             if (UserId is null) return Unauthorized();

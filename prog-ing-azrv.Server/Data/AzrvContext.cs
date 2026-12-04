@@ -17,6 +17,7 @@ namespace prog_ing_azrv.Server.Data
         public DbSet<UserUser> UserUser{ get; set; }
         public DbSet<Advertisement>Advertisement{ get; set; }
         public DbSet<SkillCategory> SkillCategory{ get; set; }
+        public DbSet<Location> Location{ get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -67,6 +68,11 @@ namespace prog_ing_azrv.Server.Data
                 .HasOne(a => a.UserSkill)
                 .WithMany(us => us.Advertisments)
                 .HasForeignKey(a => a.UserSkillId);
+
+            builder.Entity<Advertisement>()
+                .HasOne(a => a.Location)
+                .WithMany(l => l.Advertisements)
+                .HasForeignKey(l => l.LocationId);
      
             //////////////////////// ENUM INSERTION ////////////////////////
             builder.Entity<FriendshipStatus>()
