@@ -32,7 +32,8 @@ namespace prog_ing_azrv.Server.Middleware
 
             var (statusCode, message) = ex switch
             {
-                NoSuchInstanceException => (HttpStatusCode.NotFound, ex.Message)
+                NoSuchInstanceException => (HttpStatusCode.NotFound, ex.Message),
+                _=>(HttpStatusCode.BadRequest, ex.Message)
             };
 
             response.StatusCode = (int)statusCode;
