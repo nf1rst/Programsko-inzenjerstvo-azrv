@@ -80,6 +80,20 @@ namespace prog_ing_azrv.Server.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Location",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Address = table.Column<string>(type: "TEXT", nullable: false),
+                    Description = table.Column<string>(type: "TEXT", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Location", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "SkillCategory",
                 columns: table => new
                 {
@@ -328,6 +342,8 @@ namespace prog_ing_azrv.Server.Migrations
                     UserSkillId = table.Column<int>(type: "INTEGER", nullable: false),
                     AdStatus = table.Column<int>(type: "INTEGER", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    RequestStatus = table.Column<int>(type: "INTEGER", nullable: false),
+                    LocationId = table.Column<int>(type: "INTEGER", nullable: false),
                     AdvertisementStatusId = table.Column<int>(type: "INTEGER", nullable: true)
                 },
                 constraints: table =>
@@ -338,6 +354,12 @@ namespace prog_ing_azrv.Server.Migrations
                         column: x => x.AdvertisementStatusId,
                         principalTable: "AdvertisementStatus",
                         principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_Advertisement_Location_LocationId",
+                        column: x => x.LocationId,
+                        principalTable: "Location",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Advertisement_UserSkills_UserSkillId",
                         column: x => x.UserSkillId,
@@ -389,6 +411,11 @@ namespace prog_ing_azrv.Server.Migrations
                 name: "IX_Advertisement_AdvertisementStatusId",
                 table: "Advertisement",
                 column: "AdvertisementStatusId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Advertisement_LocationId",
+                table: "Advertisement",
+                column: "LocationId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Advertisement_UserSkillId",
@@ -499,6 +526,9 @@ namespace prog_ing_azrv.Server.Migrations
 
             migrationBuilder.DropTable(
                 name: "AdvertisementStatus");
+
+            migrationBuilder.DropTable(
+                name: "Location");
 
             migrationBuilder.DropTable(
                 name: "UserSkills");
