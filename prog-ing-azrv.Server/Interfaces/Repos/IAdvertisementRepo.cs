@@ -8,5 +8,6 @@ namespace prog_ing_azrv.Server.Interfaces.Repos
         Task<Advertisement> CreateAsync(Advertisement ad);
         Task DeleteAsync(Advertisement ad);
         Task<Advertisement> GetByIdAsync(int id);
+        Task<bool> IsActiveAsync(int adId);
     }
 }

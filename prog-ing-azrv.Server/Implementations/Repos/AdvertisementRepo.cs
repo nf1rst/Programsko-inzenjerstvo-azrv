@@ -45,5 +45,11 @@ namespace prog_ing_azrv.Server.Implementations.Repos
         {
             return await context.Advertisement.FirstOrDefaultAsync(a=>a.Id == id);
         }
+
+        public async Task<bool> IsActiveAsync(int adId)
+        {
+            var ad = await context.Advertisement.FirstOrDefaultAsync(a=>a.Id==adId);
+            return ad.AdStatus==AdStatus.Active?true:false;
+        }
     }
 }
