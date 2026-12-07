@@ -9,6 +9,8 @@
         public IAdvertisementRepo Advertisements{ get; }
         public ISkillCategoryRepo SkillCategories{ get; }
         public ILocationRepo Locations{ get; }
+        public IMeetingRepo Meetings{ get; }
+        public IMeetingRequestRepo MeetingRequests{ get; }
         Task<int> SaveChangesAsync();
     }
 }

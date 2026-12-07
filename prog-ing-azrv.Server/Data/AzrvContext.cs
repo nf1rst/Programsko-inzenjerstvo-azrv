@@ -18,6 +18,8 @@ namespace prog_ing_azrv.Server.Data
         public DbSet<Advertisement>Advertisement{ get; set; }
         public DbSet<SkillCategory> SkillCategory{ get; set; }
         public DbSet<Location> Location{ get; set; }
+        public DbSet<MeetingRequest> MeetingRequests{ get; set; }
+        public DbSet<Meeting> Meetings{ get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -63,7 +65,6 @@ namespace prog_ing_azrv.Server.Data
                 .WithMany(fs => fs.UserUser)
                 .HasForeignKey(uu => uu.FriendhipStatusID);
 
-
             builder.Entity<Advertisement>()
                 .HasOne(a => a.UserSkill)
                 .WithMany(us => us.Advertisments)
@@ -73,6 +74,23 @@ namespace prog_ing_azrv.Server.Data
                 .HasOne(a => a.Location)
                 .WithMany(l => l.Advertisements)
                 .HasForeignKey(l => l.LocationId);
+
+            builder.Entity<MeetingRequest>()
+                .HasOne(mr => mr.Advertisement)
+                .WithMany(a => a.Requests)
+                .HasForeignKey(mr => mr.AdvertisementID);
+
+            builder.Entity<MeetingRequest>()
+                .HasOne(mr => mr.Requester)
+                .WithMany(r => r.MeetingRequests)
+                .HasForeignKey(mr => mr.RequesterID);
+
+            builder.Entity<Meeting>()
+                .HasOne(m => m.MeetingRequest)
+                .WithOne()
+                .HasForeignKey<Meeting>(m=>m.MeetingRequestId);
+
+
      
             //////////////////////// ENUM INSERTION ////////////////////////
             builder.Entity<FriendshipStatus>()

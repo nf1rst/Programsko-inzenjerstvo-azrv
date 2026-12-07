@@ -18,5 +18,7 @@ namespace prog_ing_azrv.Server.Models
         public  RequestStatus RequestStatus{ get; set; }
         public Location Location{ get; set; }
         public int LocationId{ get; set; }
+        public ICollection<MeetingRequest> Requests{ get; set; }
+        public bool IsActive{ get; set; }
     }
 }

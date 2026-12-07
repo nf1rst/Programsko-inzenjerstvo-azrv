@@ -71,6 +71,7 @@ Endpointovi
 | DELETE | api/skill/{id} |  User, Admin | Brisanje vještina iz profila korisnika |
 
 ## 7. Location Controller 
+
 | Metoda  | Endpoint |  Authorize    | Opis
 |-------|-----|-------|-------| 
 | GET | api/location/all  | User, Admin | Vraća sve dostupne lokacije  |
@@ -78,3 +79,14 @@ Endpointovi
 | GET | api/location/{id} | User, Admin | Dohvat lokacije po ID vrijednosti |
 | DELETE | api/skill/delete |  User, Admin | Brisanje lokacije |
 | PUT | api/skill/update |  User, Admin | Update lokacije |
+
+## 8. Meeting Controller 
+
+| Metoda  | Endpoint |  Authorize    | Opis
+|-------|-----|-------|-------| 
+| GET | api/meeting/sent  | User, Admin | Vraća sve poslane zahtjeve trenutno ulogiranog korisnika |
+| GET   |  api/meeting/received |   User, Admin | Vraća sve zahtjeve koji su trenutno ulogiranom korisniku poslani kao primatelju  |
+| POST | api/meeting/request | User, Admin | Stvara zahtjev za meeting, odobrava ga vlasnik oglasa |
+| POST | api/meeting/requests/{id}/accept |  User, Admin | Prihvaćanje poslanog zahtjeva |
+| POST | api/meeting/requests/{id}/decline |  User, Admin | Odbijanje poslanog zahtjeva |
+| GET | api/meeting/mine |  User, Admin | Potvrđeni meetings of trenutno ulogiranog korisnika |

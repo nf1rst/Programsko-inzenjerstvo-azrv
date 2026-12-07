@@ -344,6 +344,7 @@ namespace prog_ing_azrv.Server.Migrations
                     CreatedAt = table.Column<DateTime>(type: "TEXT", nullable: false),
                     RequestStatus = table.Column<int>(type: "INTEGER", nullable: false),
                     LocationId = table.Column<int>(type: "INTEGER", nullable: false),
+                    IsActive = table.Column<bool>(type: "INTEGER", nullable: false),
                     AdvertisementStatusId = table.Column<int>(type: "INTEGER", nullable: true)
                 },
                 constraints: table =>
@@ -364,6 +365,54 @@ namespace prog_ing_azrv.Server.Migrations
                         name: "FK_Advertisement_UserSkills_UserSkillId",
                         column: x => x.UserSkillId,
                         principalTable: "UserSkills",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "MeetingRequests",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    AdvertisementID = table.Column<int>(type: "INTEGER", nullable: false),
+                    RequesterID = table.Column<string>(type: "TEXT", nullable: false),
+                    MeetingRequestStatus = table.Column<int>(type: "INTEGER", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_MeetingRequests", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_MeetingRequests_Advertisement_AdvertisementID",
+                        column: x => x.AdvertisementID,
+                        principalTable: "Advertisement",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_MeetingRequests_AspNetUsers_RequesterID",
+                        column: x => x.RequesterID,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Meetings",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    MeetingRequestId = table.Column<int>(type: "INTEGER", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Meetings", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Meetings_MeetingRequests_MeetingRequestId",
+                        column: x => x.MeetingRequestId,
+                        principalTable: "MeetingRequests",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -460,6 +509,22 @@ namespace prog_ing_azrv.Server.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
+                name: "IX_MeetingRequests_AdvertisementID",
+                table: "MeetingRequests",
+                column: "AdvertisementID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_MeetingRequests_RequesterID",
+                table: "MeetingRequests",
+                column: "RequesterID");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Meetings_MeetingRequestId",
+                table: "Meetings",
+                column: "MeetingRequestId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Skills_SkillCategoryID",
                 table: "Skills",
                 column: "SkillCategoryID");
@@ -504,9 +569,6 @@ namespace prog_ing_azrv.Server.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Advertisement");
-
-            migrationBuilder.DropTable(
                 name: "AspNetRoleClaims");
 
             migrationBuilder.DropTable(
@@ -522,7 +584,22 @@ namespace prog_ing_azrv.Server.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
+                name: "Meetings");
+
+            migrationBuilder.DropTable(
                 name: "UserUser");
+
+            migrationBuilder.DropTable(
+                name: "AspNetRoles");
+
+            migrationBuilder.DropTable(
+                name: "MeetingRequests");
+
+            migrationBuilder.DropTable(
+                name: "FriendshipStatus");
+
+            migrationBuilder.DropTable(
+                name: "Advertisement");
 
             migrationBuilder.DropTable(
                 name: "AdvertisementStatus");
@@ -532,12 +609,6 @@ namespace prog_ing_azrv.Server.Migrations
 
             migrationBuilder.DropTable(
                 name: "UserSkills");
-
-            migrationBuilder.DropTable(
-                name: "AspNetRoles");
-
-            migrationBuilder.DropTable(
-                name: "FriendshipStatus");
 
             migrationBuilder.DropTable(
                 name: "AspNetUsers");
