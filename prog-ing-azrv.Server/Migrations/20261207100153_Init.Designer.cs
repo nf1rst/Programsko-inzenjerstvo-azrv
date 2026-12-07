@@ -11,7 +11,7 @@ using prog_ing_azrv.Server.Data;
 namespace prog_ing_azrv.Server.Migrations
 {
     [DbContext(typeof(AzrvContext))]
-    [Migration("20261207090457_Init")]
+    [Migration("20261207100153_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -166,6 +166,9 @@ namespace prog_ing_azrv.Server.Migrations
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("LocationId")
                         .HasColumnType("INTEGER");

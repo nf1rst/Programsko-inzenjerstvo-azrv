@@ -344,6 +344,7 @@ namespace prog_ing_azrv.Server.Migrations
                     CreatedAt = table.Column<DateTime>(type: "TEXT", nullable: false),
                     RequestStatus = table.Column<int>(type: "INTEGER", nullable: false),
                     LocationId = table.Column<int>(type: "INTEGER", nullable: false),
+                    IsActive = table.Column<bool>(type: "INTEGER", nullable: false),
                     AdvertisementStatusId = table.Column<int>(type: "INTEGER", nullable: true)
                 },
                 constraints: table =>
