@@ -11,7 +11,7 @@ using prog_ing_azrv.Server.Data;
 namespace prog_ing_azrv.Server.Migrations
 {
     [DbContext(typeof(AzrvContext))]
-    [Migration("20261204174358_Init")]
+    [Migration("20261207090457_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -388,6 +388,54 @@ namespace prog_ing_azrv.Server.Migrations
                     b.ToTable("UserUser");
                 });
 
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.Meeting", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("MeetingRequestId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MeetingRequestId")
+                        .IsUnique();
+
+                    b.ToTable("Meetings");
+                });
+
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.MeetingRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AdvertisementID")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("MeetingRequestStatus")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("RequesterID")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdvertisementID");
+
+                    b.HasIndex("RequesterID");
+
+                    b.ToTable("MeetingRequests");
+                });
+
             modelBuilder.Entity("prog_ing_azrv.Server.Models.Skill", b =>
                 {
                     b.Property<int>("Id")
@@ -630,6 +678,36 @@ namespace prog_ing_azrv.Server.Migrations
                     b.Navigation("SecondUser");
                 });
 
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.Meeting", b =>
+                {
+                    b.HasOne("prog_ing_azrv.Server.Models.MeetingRequest", "MeetingRequest")
+                        .WithOne()
+                        .HasForeignKey("prog_ing_azrv.Server.Models.Meeting", "MeetingRequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MeetingRequest");
+                });
+
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.MeetingRequest", b =>
+                {
+                    b.HasOne("prog_ing_azrv.Server.Models.Advertisement", "Advertisement")
+                        .WithMany("Requests")
+                        .HasForeignKey("AdvertisementID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("prog_ing_azrv.Server.Models.User", "Requester")
+                        .WithMany("MeetingRequests")
+                        .HasForeignKey("RequesterID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Advertisement");
+
+                    b.Navigation("Requester");
+                });
+
             modelBuilder.Entity("prog_ing_azrv.Server.Models.Skill", b =>
                 {
                     b.HasOne("prog_ing_azrv.Server.Models.SkillCategory", "SkillCategory")
@@ -637,6 +715,11 @@ namespace prog_ing_azrv.Server.Migrations
                         .HasForeignKey("SkillCategoryID");
 
                     b.Navigation("SkillCategory");
+                });
+
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.Advertisement", b =>
+                {
+                    b.Navigation("Requests");
                 });
 
             modelBuilder.Entity("prog_ing_azrv.Server.Models.Enums.AdvertisementStatus", b =>
@@ -684,6 +767,8 @@ namespace prog_ing_azrv.Server.Migrations
                     b.Navigation("FriendshipsFirst");
 
                     b.Navigation("FriendshipsSecond");
+
+                    b.Navigation("MeetingRequests");
 
                     b.Navigation("UserSkills");
                 });

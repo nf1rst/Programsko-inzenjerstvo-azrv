@@ -9,5 +9,6 @@ namespace prog_ing_azrv.Server.Models
         public ICollection<UserUser> FriendshipsFirst{ get; set; }= new List<UserUser>();
         public ICollection<UserUser> FriendshipsSecond{ get; set; }= new List<UserUser>();
         public ICollection<UserSkill> UserSkills { get; set; } = new List<UserSkill>();
+        public ICollection<MeetingRequest> MeetingRequests{ get; set; }
     }
 }
