@@ -10,7 +10,7 @@ namespace prog_ing_azrv.Server.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    //[Authorize(Roles ="User, Admin")]
+    [Authorize(Roles ="User, Admin")]
     public class MeetingController : ControllerBase
     {
         private string? UserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
