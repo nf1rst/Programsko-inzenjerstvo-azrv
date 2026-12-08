@@ -22,7 +22,8 @@ function SkillList({ title, skills, kind, onAdd, onRemove }) {
     </section>;
 }
 
-export default function Profile({ onSignedOut, onAdminSkills }) {
+
+export default function Profile({ onSignedOut,onAdminSkills, onOpenAds }) {
     const [profile, setProfile] = useState(null);
     const [isAdmin, setIsAdmin] = useState(false);
     const [catalog, setCatalog] = useState([]);
@@ -93,6 +94,7 @@ export default function Profile({ onSignedOut, onAdminSkills }) {
                 <SkillList title="Lista ponude" kind={2} skills={profile.skills.filter(s => s.status === 2)} onAdd={openAdd} onRemove={removeSkill} />
                 <section className="profile-friends"><h2>Prijatelji</h2>
                     {profile.friends.length ? <ul>{profile.friends.map(friend => <li key={friend.id}><span className="friend-avatar" aria-hidden="true">{(friend.name || '?')[0].toUpperCase()}</span><span>{friend.name || 'Korisnik'}</span></li>)}</ul> : <p className="profile-empty">Nema prijatelja za prikaz.</p>}
+                    {onOpenAds && <button className="profile-ads" type="button" onClick={onOpenAds}>Pregled oglasa</button>}
                     <button className="profile-back" type="button" disabled={busy} onClick={logout}>Odjava</button>
                 </section>
             </div>

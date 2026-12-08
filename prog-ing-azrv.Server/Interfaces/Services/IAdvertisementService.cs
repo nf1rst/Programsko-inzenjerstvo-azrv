@@ -6,6 +6,7 @@ namespace prog_ing_azrv.Server.Interfaces.Services
     public interface IAdvertisementService
     {
         Task<ICollection<AdDTO>> GetActiveAdsAsync(int? skillId=null, ExhangeMode? mode = null);
+        Task<AdDTO> GetAdByIdAsync(int id);
         Task<AdDTO> CreateAdAsync(ManipulateAdDTO dto);
         Task DeleteAdAsync(int id);
     }

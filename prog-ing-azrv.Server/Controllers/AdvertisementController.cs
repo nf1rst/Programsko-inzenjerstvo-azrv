@@ -26,6 +26,13 @@ namespace prog_ing_azrv.Server.Controllers
             return Ok(ads);
         }
 
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var ad = await advertisementService.GetAdByIdAsync(id);
+            return Ok(ad);
+        }
+
         [HttpGet("search")]
         public async Task<IActionResult> Search([FromQuery]int? skillId, [FromQuery]ExhangeMode mode)
         {

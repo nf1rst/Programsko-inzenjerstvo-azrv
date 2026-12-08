@@ -26,6 +26,7 @@ namespace prog_ing_azrv.Server.Mapper
                 .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.UserSkill.User.UserName))
                 .ForMember(dest => dest.SkillName, opt => opt.MapFrom(src => src.UserSkill.Skill.Name))
                 .ForMember(dest => dest.Mode, opt => opt.MapFrom(src => src.Mode.ToString()))
+                .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.UserSkill.Skill.SkillCategory.Name))
                 .ForMember(dest => dest.SkillId, opt => opt.MapFrom(src => src.UserSkill.SkillID))
                 .ForMember(dest => dest.UserId, opt => opt.MapFrom(src => src.UserSkill.UserID))
                 .ForMember(dest=>dest.Location, opt=>opt.MapFrom(src=>src.Location.Address));
