@@ -31,14 +31,26 @@ namespace prog_ing_azrv.Server.Implementations.Repos
 
         public Task<List<Advertisement>> GetActiveAsync(int? skillId, ExhangeMode? mode)
         {
-            var query= context.Advertisement
-                .Include(a => a.UserSkill)
+            var query = WithDetails()
                 .Where(a => a.AdStatus == AdStatus.Active);
 
             if (skillId.HasValue) query = query.Where(a => a.UserSkill.SkillID == skillId.Value);
             if (mode.HasValue) query = query.Where(a => a.Mode == mode.Value);
 
             return query.OrderByDescending(a => a.CreatedAt).ToListAsync();
+        }
+
+        public async Task<Advertisement?> GetByIdWithDetailsAsync(int id)
+        {
+            return await WithDetails().FirstOrDefaultAsync(a => a.Id == id);
+        }
+
+        private IQueryable<Advertisement> WithDetails()
+        {
+            return context.Advertisement
+                .Include(a => a.UserSkill).ThenInclude(us => us.User)
+                .Include(a => a.UserSkill).ThenInclude(us => us.Skill).ThenInclude(s => s.SkillCategory)
+                .Include(a => a.Location);
         }
 
         public async Task<Advertisement> GetByIdAsync(int id)

@@ -39,3 +39,5 @@
 .profile-add label { display: inline-flex; flex-direction: column; margin: 0 12px 12px 0; }
 .profile-add select { padding: 8px; }
 .profile-add button, .profile-bio button, .profile-error button { margin: 4px; padding: 6px 12px; }
+.profile-ads { margin-top: auto; padding: 10px; border: 0; border-radius: 12px; background: #ffc900; color: #000; font-size: 18px; }
+.profile-ads + .profile-back { margin-top: 10px; }

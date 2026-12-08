@@ -43,6 +43,13 @@ namespace prog_ing_azrv.Server.Implementations.Services
             await uow.SaveChangesAsync();
         }
 
+        public async Task<AdDTO> GetAdByIdAsync(int id)
+        {
+            Advertisement? ad = await uow.Advertisements.GetByIdWithDetailsAsync(id);
+            if (ad is null) throw new NoSuchInstanceException($"No advertisement with id {id} found");
+            return mapper.Map<AdDTO>(ad);
+        }
+
         public async Task<ICollection<AdDTO>> GetActiveAdsAsync(int? skillId=null, ExhangeMode? mode = null)
         {
             var ads = await uow.Advertisements.GetActiveAsync(skillId, mode);

@@ -2,13 +2,32 @@ import { useState } from 'react';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Profile from './pages/Profile.jsx';
+import AdsPage from './pages/AdsPage.jsx';
+import AdDetailsPage from './pages/AdDetailsPage.jsx';
+import { authService } from './services/authService.js';
 
 function App() {
     const [page, setPage] = useState('login');
+    const [adId, setAdId] = useState(null);
     const [successMessage, setSuccessMessage] = useState('');
 
+    async function logout() {
+        try { await authService.logout(); } catch { /* sesija je ionako istekla */ }
+        setSuccessMessage('');
+        setPage('login');
+    }
+
+    if (page === 'adDetails') {
+        return <AdDetailsPage key={adId} adId={adId} onBack={() => setPage('ads')} onLogout={logout} />;
+    }
+    if (page === 'ads') {
+        return <AdsPage
+            onBack={() => setPage('profile')}
+            onLogout={logout}
+            onOpenAd={id => { setAdId(id); setPage('adDetails'); }} />;
+    }
     if (page === 'profile') {
-        return <Profile onSignedOut={() => { setSuccessMessage(''); setPage('login'); }} />;
+        return <Profile onOpenAds={() => setPage('ads')} onSignedOut={() => { setSuccessMessage(''); setPage('login'); }} />;
     }
     if (page === 'register') {
         return <Register onGoToLogin={() => setPage('login')} onRegistered={() => {
