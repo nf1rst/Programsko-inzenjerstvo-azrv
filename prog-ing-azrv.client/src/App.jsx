@@ -5,6 +5,7 @@ import Profile from './pages/Profile.jsx';
 import AdsPage from './pages/AdsPage.jsx';
 import AdDetailsPage from './pages/AdDetailsPage.jsx';
 import AdminUsersPage from './pages/AdminUsersPage.jsx';
+import AdminSkills from './pages/AdminSkills.jsx';
 import { authService } from './services/authService.js';
 import { adminService } from './services/adminService.js';
 
@@ -13,25 +14,31 @@ function App() {
     const [adId, setAdId] = useState(null);
     const [successMessage, setSuccessMessage] = useState('');
     const [userEmail, setUserEmail] = useState('');
+    const [isAdmin, setIsAdmin] = useState(false);
 
     async function logout() {
         try { await authService.logout(); } catch { /* sesija je ionako istekla */ }
         setSuccessMessage('');
+        setIsAdmin(false);
         setPage('login');
     }
 
     async function handleLoggedIn(email) {
         setUserEmail(email);
         try {
-            await adminService.getUsers();
-            setPage('adminUsers');
+            await adminService.getUsers();   // only admins get 200 here
+            setIsAdmin(true);
         } catch {
-            setPage('profile');
+            setIsAdmin(false);
         }
+        setPage('profile'); 
     }
 
     if (page === 'adminUsers') {
         return <AdminUsersPage adminEmail={userEmail} onProfile={() => setPage('profile')} onLogout={logout} />;
+    }
+    if (page === 'adminSkills') {
+        return <AdminSkills onBack={() => setPage('profile')} />;
     }
     if (page === 'adDetails') {
         return <AdDetailsPage key={adId} adId={adId} onBack={() => setPage('ads')} onLogout={logout} />;
@@ -43,7 +50,12 @@ function App() {
             onOpenAd={id => { setAdId(id); setPage('adDetails'); }} />;
     }
     if (page === 'profile') {
-        return <Profile onOpenAds={() => setPage('ads')} onSignedOut={() => { setSuccessMessage(''); setPage('login'); }} />;
+        return <Profile
+            isAdmin={isAdmin}
+            onOpenAds={() => setPage('ads')}
+            onOpenAdminSkills={() => setPage('adminSkills')}
+            onOpenAdminUsers={() => setPage('adminUsers')}
+            onSignedOut={() => { setSuccessMessage(''); setIsAdmin(false); setPage('login'); }} />;
     }
     if (page === 'register') {
         return <Register onGoToLogin={() => setPage('login')} onRegistered={() => {

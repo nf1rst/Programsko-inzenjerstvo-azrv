@@ -22,8 +22,10 @@ function SkillList({ title, skills, kind, onAdd, onRemove }) {
     </section>;
 }
 
-export default function Profile({ onSignedOut, onOpenAds }) {
+
+export default function Profile({ onSignedOut, onOpenAdminSkills, onOpenAds, onOpenAdminUsers }) {
     const [profile, setProfile] = useState(null);
+    const [isAdmin, setIsAdmin] = useState(false);
     const [catalog, setCatalog] = useState([]);
     const [error, setError] = useState('');
     const [editing, setEditing] = useState(false);
@@ -37,6 +39,17 @@ export default function Profile({ onSignedOut, onOpenAds }) {
         setProfile(data); setBio(data.bio || '');
     }, []);
     useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
+    useEffect(() => {
+        const controller = new AbortController();
+        fetch('/api/admin/users', { credentials: 'include', signal: controller.signal })
+            .then(async response => {
+                if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return;
+                const users = await response.json();
+                if (Array.isArray(users)) setIsAdmin(true);
+            })
+            .catch(() => {});
+        return () => controller.abort();
+    }, []);
     async function perform(operation) {
         setBusy(true); setError('');
         try { await operation(); } catch (e) { setError(e.message); } finally { setBusy(false); }
@@ -75,6 +88,10 @@ export default function Profile({ onSignedOut, onOpenAds }) {
                 <div className="profile-identity"><h1>{profile.userName || 'Korisnik'}</h1><span className="profile-rating">Bez ocjene</span></div>
                 <div className="profile-bio">{editing ? <form onSubmit={saveBio}><label htmlFor="bio">Opis profila</label><textarea id="bio" maxLength="500" value={bio} onChange={e => setBio(e.target.value)} /><button disabled={busy}>Spremi</button><button type="button" onClick={() => { setBio(profile.bio || ''); setEditing(false); }}>Odustani</button></form> : <><p>{profile.bio || 'Nema opisa profila.'}</p><button type="button" onClick={() => setEditing(true)}>Uredi opis</button></>}</div>
             </header>
+            {isAdmin && <>
+                <button type="button" onClick={onOpenAdminSkills}>Upravljanje vještinama</button>
+                <button type="button" onClick={onOpenAdminUsers}>Pregled korisnika</button>
+            </>}
             <div className="profile-columns">
                 <SkillList title="Lista želja" kind={1} skills={profile.skills.filter(s => s.status === 1)} onAdd={openAdd} onRemove={removeSkill} />
                 <SkillList title="Lista ponude" kind={2} skills={profile.skills.filter(s => s.status === 2)} onAdd={openAdd} onRemove={removeSkill} />
