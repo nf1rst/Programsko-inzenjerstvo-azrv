@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using prog_ing_azrv.Server.DTOs;
 using prog_ing_azrv.Server.DTOs.Advertisements;
 using prog_ing_azrv.Server.DTOs.Location;
 using prog_ing_azrv.Server.DTOs.Meetings;
@@ -44,6 +45,8 @@ namespace prog_ing_azrv.Server.Mapper
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.MeetingRequestStatus.ToString()))
                 .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => src.CreatedAt));
 
+
+            CreateMap<MeetingReview, MeetingReviewDTO>();
         }
     }
 }
