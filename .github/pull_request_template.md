@@ -2,7 +2,7 @@
 
 <!-- What does this PR do, and why? -->
 
-## Vrsta promijene
+## Vrsta promjene
 
 - [ ] Novi feature
 - [ ] Bug fix
