@@ -436,6 +436,28 @@ namespace prog_ing_azrv.Server.Migrations
                     b.ToTable("MeetingRequests");
                 });
 
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.MeetingReview", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Grade")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MeetingId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MeetingId");
+
+                    b.ToTable("MeetingReviews");
+                });
+
             modelBuilder.Entity("prog_ing_azrv.Server.Models.Skill", b =>
                 {
                     b.Property<int>("Id")
@@ -708,6 +730,17 @@ namespace prog_ing_azrv.Server.Migrations
                     b.Navigation("Requester");
                 });
 
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.MeetingReview", b =>
+                {
+                    b.HasOne("prog_ing_azrv.Server.Models.Meeting", "Meeting")
+                        .WithMany("MeetingReviews")
+                        .HasForeignKey("MeetingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Meeting");
+                });
+
             modelBuilder.Entity("prog_ing_azrv.Server.Models.Skill", b =>
                 {
                     b.HasOne("prog_ing_azrv.Server.Models.SkillCategory", "SkillCategory")
@@ -750,6 +783,11 @@ namespace prog_ing_azrv.Server.Migrations
             modelBuilder.Entity("prog_ing_azrv.Server.Models.M2N.UserSkill", b =>
                 {
                     b.Navigation("Advertisments");
+                });
+
+            modelBuilder.Entity("prog_ing_azrv.Server.Models.Meeting", b =>
+                {
+                    b.Navigation("MeetingReviews");
                 });
 
             modelBuilder.Entity("prog_ing_azrv.Server.Models.Skill", b =>

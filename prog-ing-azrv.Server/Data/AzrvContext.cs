@@ -20,6 +20,7 @@ namespace prog_ing_azrv.Server.Data
         public DbSet<Location> Location{ get; set; }
         public DbSet<MeetingRequest> MeetingRequests{ get; set; }
         public DbSet<Meeting> Meetings{ get; set; }
+        public DbSet<MeetingReview>MeetingReviews{ get; set; }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -90,6 +91,10 @@ namespace prog_ing_azrv.Server.Data
                 .WithOne()
                 .HasForeignKey<Meeting>(m=>m.MeetingRequestId);
 
+            builder.Entity<MeetingReview>()
+                .HasOne(mr => mr.Meeting)
+                .WithMany(m => m.MeetingReviews)
+                .HasForeignKey(m => m.MeetingId);
 
      
             //////////////////////// ENUM INSERTION ////////////////////////

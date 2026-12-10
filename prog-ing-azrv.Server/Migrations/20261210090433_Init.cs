@@ -417,6 +417,27 @@ namespace prog_ing_azrv.Server.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "MeetingReviews",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Grade = table.Column<int>(type: "INTEGER", nullable: false),
+                    Description = table.Column<string>(type: "TEXT", nullable: true),
+                    MeetingId = table.Column<int>(type: "INTEGER", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_MeetingReviews", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_MeetingReviews_Meetings_MeetingId",
+                        column: x => x.MeetingId,
+                        principalTable: "Meetings",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
             migrationBuilder.InsertData(
                 table: "AdvertisementStatus",
                 columns: new[] { "Id", "Name" },
@@ -519,6 +540,11 @@ namespace prog_ing_azrv.Server.Migrations
                 column: "RequesterID");
 
             migrationBuilder.CreateIndex(
+                name: "IX_MeetingReviews_MeetingId",
+                table: "MeetingReviews",
+                column: "MeetingId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Meetings_MeetingRequestId",
                 table: "Meetings",
                 column: "MeetingRequestId",
@@ -584,7 +610,7 @@ namespace prog_ing_azrv.Server.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "Meetings");
+                name: "MeetingReviews");
 
             migrationBuilder.DropTable(
                 name: "UserUser");
@@ -593,10 +619,13 @@ namespace prog_ing_azrv.Server.Migrations
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
-                name: "MeetingRequests");
+                name: "Meetings");
 
             migrationBuilder.DropTable(
                 name: "FriendshipStatus");
+
+            migrationBuilder.DropTable(
+                name: "MeetingRequests");
 
             migrationBuilder.DropTable(
                 name: "Advertisement");

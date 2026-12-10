@@ -11,6 +11,7 @@
         public ILocationRepo Locations{ get; }
         public IMeetingRepo Meetings{ get; }
         public IMeetingRequestRepo MeetingRequests{ get; }
+        public IMeetingReviewRepo MeetingReviews{ get; set; }
         Task<int> SaveChangesAsync();
     }
 }
