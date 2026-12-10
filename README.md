@@ -91,3 +91,12 @@ Endpointovi
 | POST   | api/meeting/requests/{id}/accept  | User, Admin | Prihvaćanje poslanog zahtjeva                                                   |
 | POST   | api/meeting/requests/{id}/decline | User, Admin | Odbijanje poslanog zahtjeva                                                     |
 | GET    | api/meeting/mine                  | User, Admin | Potvrđeni meetings of trenutno ulogiranog korisnika                             |
+
+## 8. Meeting Review Controller
+
+| Metoda | Endpoint                          | Authorize   | Opis                                                                            |
+| ------ | --------------------------------- | ----------- | ------------------------------------------------------------------------------- |
+| GET    | api/meetingReview/all             | User, Admin |  Vraća sve recenzije u sustavu                       |
+| GET    | api/meetingReview/{id}              | User, Admin | Vraća recenziju po ID oznaci |
+| POST   | api/meetingReview/create               | User, Admin | Kreira novu recenziju za Meeting                          |
+| DELETE   | api/meetingReview/delete  | User, Admin | Brisanje recenzije po ID oznaci                                               |
