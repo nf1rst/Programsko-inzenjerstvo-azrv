@@ -16,6 +16,7 @@ namespace prog_ing_azrv.Server.Extensions
             services.AddScoped<ILocationRepo, LocationRepo>();
             services.AddScoped<IMeetingRepo, MeetingRepo>();
             services.AddScoped<IMeetingRequestRepo, MeetingRequestRepo>();
+            services.AddScoped<IMeetingReviewRepo, MeetingReviewRepo>();
 
             services.AddScoped<IUserSkillRepo, UserSkillRepo>();
             services.AddScoped<IUserUserRepo, UserUserRepo>();

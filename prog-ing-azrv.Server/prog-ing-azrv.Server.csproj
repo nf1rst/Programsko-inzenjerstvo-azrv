@@ -38,6 +38,7 @@
 
   <ItemGroup>
     <Folder Include="Data\Database\" />
+    <Folder Include="DTOs\NewFolder\" />
   </ItemGroup>
 
 </Project>
