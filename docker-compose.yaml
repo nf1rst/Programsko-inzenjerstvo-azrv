@@ -1,0 +1,14 @@
+services:
+  react-frontnd:
+    image: ./prog-ing-azrv.client
+    ports:
+      - "5173:5173"
+    
+  dotnet-backend:
+    image: ./prog-ing-azrv.Server
+    ports:
+      - "8000:8000"
+    environment:
+      - AZRV_DATA_DIR=/src/Data
+    volumes:
+      - ./prog-ing-azrv.Server/Data/Database:/src/prog-ing-azrv.Server/Data/Database

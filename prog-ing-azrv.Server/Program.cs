@@ -32,6 +32,21 @@ builder.Services.AddIdentityApiEndpoints<User>(o => o.Password.RequiredLength = 
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<AzrvContext>();
 
+
+var dataDir = builder.Configuration["AZRV_DATA_DIR"]
+    ?? Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "Azrv-data");
+
+
+var dbPath = Path.Combine(dataDir, "azrv.db");
+var keysPath = Path.Combine(dataDir, "keys");
+
+builder.Services.AddCascadingAuthenticationState();
+
+builder.Services.AddDataProtention()
+    .PersistKeysToFileSystem(new DirectoryInfo(keysPath))
+    .SetApplicationName("Azrv");
+
+
 var app = builder.Build();
 
 app.UseHttpsRedirection();
