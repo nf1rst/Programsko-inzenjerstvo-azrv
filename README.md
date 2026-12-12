@@ -17,13 +17,13 @@ Sastoji se od 2 containera:
 
 1. Navigacija u root projekta
 2. Aktivacija Docker Enginea
-3. `docker compose up--build`
+3. `docker compose up --build`
 
 #### Lokalni ručni start 
 
 1. Otvaranje u Visual Studio 2026 (!projekt je u dotnet 10 tako da neće raditi u Visual Studio 2022!)
-2. Posavljanje prog-ing-arzv.Server kao starup project
-3. Pokreni aplikaciju
+2. Posavljanje prog-ing-arzv.Server kao startup project
+3. Pokretanje aplikacije
 
 ## Endpointovi dokumentacija
 
@@ -116,3 +116,9 @@ Endpointovi
 | GET    | api/meetingReview/{id}              | User, Admin | Vraća recenziju po ID oznaci |
 | POST   | api/meetingReview/create               | User, Admin | Kreira novu recenziju za Meeting                          |
 | DELETE   | api/meetingReview/delete  | User, Admin | Brisanje recenzije po ID oznaci                                               |
+
+## 8. Dashboard Controller
+
+| Metoda | Endpoint                          | Authorize   | Opis                                                                            |
+| ------ | --------------------------------- | ----------- | ------------------------------------------------------------------------------- |
+| GET    | api/dashboard/{userId}             |  Admin |  Vraća korisnikov profil, poslane i dobivene requestove te listu dogovora(meetings)                       |
