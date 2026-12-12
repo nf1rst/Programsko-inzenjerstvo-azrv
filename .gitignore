@@ -39,5 +39,5 @@ secrets.json
 *.Backup*.tmp
 
 azrv.db*
-Keys/*
+key*.xml
 Database/*
