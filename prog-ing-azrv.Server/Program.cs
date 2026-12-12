@@ -34,7 +34,7 @@ builder.Services.AddIdentityApiEndpoints<User>(o => o.Password.RequiredLength = 
 
 
 var dataDir = builder.Configuration["AZRV_DATA_DIR"]
-    ?? Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "Azrv-data"));
+    ?? Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "Data"));
 
 Directory.CreateDirectory(dataDir);
 var dbPath = Path.Combine(dataDir, "azrv.db");
@@ -51,8 +51,6 @@ builder.Services.AddDataProtection()
 
 
 var app = builder.Build();
-
-app.UseHttpsRedirection();
 
 app.Use(async (context, next) =>
 {
@@ -114,6 +112,10 @@ app.MapStaticAssets();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+}
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
 }
 
 app.MapFallbackToFile("/index.html");
