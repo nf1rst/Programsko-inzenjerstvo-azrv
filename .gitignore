@@ -37,3 +37,7 @@ secrets.json
 *.crt
 
 *.Backup*.tmp
+
+azrv.db*
+Keys/*
+Database/*
