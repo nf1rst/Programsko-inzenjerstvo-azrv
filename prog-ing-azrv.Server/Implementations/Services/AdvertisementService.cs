@@ -28,7 +28,8 @@ namespace prog_ing_azrv.Server.Implementations.Services
                 UserSkillId=userSkill.Id,
                 AdStatus=AdStatus.Active,
                 Description=dto.Description,
-                Mode=dto.Mode
+                Mode=dto.Mode,
+                LocationId=dto.LocationId
             };
             await uow.Advertisements.CreateAsync(ad);
             await uow.SaveChangesAsync();
