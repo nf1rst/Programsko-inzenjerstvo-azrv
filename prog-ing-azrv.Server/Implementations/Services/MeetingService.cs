@@ -3,6 +3,7 @@ using prog_ing_azrv.Server.DTOs.Meetings;
 using prog_ing_azrv.Server.Exceptions;
 using prog_ing_azrv.Server.Interfaces.Repos;
 using prog_ing_azrv.Server.Interfaces.Services;
+using prog_ing_azrv.Server.Interfaces.Services.Factory;
 using prog_ing_azrv.Server.Models;
 
 namespace prog_ing_azrv.Server.Implementations.Services
@@ -11,10 +12,12 @@ namespace prog_ing_azrv.Server.Implementations.Services
     {
         private readonly IUnitOfWork uow;
         private readonly IMapper mapper;
-        public MeetingService(IUnitOfWork uow, IMapper mapper)
+        private readonly IMeetingFactory meetingFactory;
+        public MeetingService(IUnitOfWork uow, IMapper mapper, IMeetingFactory meetingFactory)
         {
             this.uow = uow;
             this.mapper = mapper;
+            this.meetingFactory = meetingFactory;
         }
         public async Task<MeetingResult> CreateRequestAsync(string userId, int adId)
         {
@@ -23,7 +26,7 @@ namespace prog_ing_azrv.Server.Implementations.Services
             if (!ad.IsActive) return MeetingResult.Invalid;
             if (await uow.MeetingRequests.PedingExistsAsync(userId, adId)) return MeetingResult.Duplicate;
 
-            await uow.MeetingRequests.InsertAsync(new MeetingRequest { AdvertisementID = adId, RequesterID = userId });
+            await uow.MeetingRequests.InsertAsync(meetingFactory.CreateRequest(userId, adId));
             await uow.SaveChangesAsync();
             return MeetingResult.Success;
         }
@@ -64,10 +67,7 @@ namespace prog_ing_azrv.Server.Implementations.Services
             if (accept)
             {
                 request.MeetingRequestStatus= MeetingRequestStaus.Accepted;
-                await uow.Meetings.InsertAsync(new Meeting
-                {
-                    MeetingRequestId = request.Id
-                });
+                await uow.Meetings.InsertAsync(meetingFactory.CreateMeeting(request));
             }
             else
             {
