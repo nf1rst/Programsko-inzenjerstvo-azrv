@@ -38,38 +38,25 @@ if (!skipCert) {
     }
 }
 
-const defaultTarget = skipCert
-    ? 'http://host.docker.internal:5000'
-    : 'https://localhost:7214';
-
-const target = env.ASPNETCORE_HTTPS_PORT
-    ? `https://localhost:${env.ASPNETCORE_HTTPS_PORT}`
-    : env.ASPNETCORE_URLS
-        ? env.ASPNETCORE_URLS.split(';')[0]
-        : defaultTarget;
-
 const hasCerts = !skipCert && fs.existsSync(certFilePath) && fs.existsSync(keyFilePath);
+
+const backendTarget = env.BACKEND_URL || 'http://localhost:5191';
 
 export default defineConfig({
     plugins: [plugin()],
     resolve: {
-        alias: {
-            '@': fileURLToPath(new URL('./src', import.meta.url))
-        }
+        alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) }
     },
     server: {
+        host: true,
+        port: parseInt(env.DEV_SERVER_PORT || '58105'),
         proxy: {
-            '^/api': {
-                target,
-                secure: false
+            '/api': {
+                target: backendTarget,
+                changeOrigin: true,
+                secure: false,
             }
         },
-        port: parseInt(env.DEV_SERVER_PORT || '58105'),
-        ...(hasCerts ? {
-            https: {
-                key: fs.readFileSync(keyFilePath),
-                cert: fs.readFileSync(certFilePath),
-            }
-        } : {})
+        ...(hasCerts ? { https: { key: fs.readFileSync(keyFilePath), cert: fs.readFileSync(certFilePath) } } : {})
     }
 });
