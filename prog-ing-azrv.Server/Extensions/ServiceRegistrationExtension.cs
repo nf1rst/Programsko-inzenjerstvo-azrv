@@ -1,0 +1,30 @@
+﻿using prog_ing_azrv.Server.Implementations.Services;
+using prog_ing_azrv.Server.Interfaces.Repos;
+using prog_ing_azrv.Server.Interfaces.Services;
+using System.Runtime.CompilerServices;
+
+namespace prog_ing_azrv.Server.Extensions
+{
+    public static class ServiceRegistrationExtension
+    {
+        public static IServiceCollection RegisterServiceAbstractions(this IServiceCollection services)
+        {
+            services.AddScoped<IUserSErvice, UserService>();
+            services.AddScoped<ISkillService, SkillService>();
+            services.AddScoped<IAdminService, AdminService>();
+            services.AddScoped<IAdvertisementService, AdvertisementService>();
+            services.AddScoped<ISkillCategoryService, SkillCategoryService>();
+            services.AddScoped<ILocationService, LocationService>();
+            services.AddScoped<IMeetingService, MeetingService>();
+            services.AddScoped<IMeetingReviewService, MeetingReviewService>();
+
+            services.AddScoped<IUserSkillService, UserSkillService>();
+            services.AddScoped<IUserUserService, UserUserService>();
+
+
+            services.AddScoped<IProfileService, ProfileService>();
+            return services;
+        }
+            
+    }
+}

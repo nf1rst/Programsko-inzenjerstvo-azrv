@@ -1,51 +1,70 @@
-﻿import { useEffect, useState } from 'react';
-import './App.css';
+import { useState } from 'react';
+import Login from './pages/Login.jsx';
+import Register from './pages/Register.jsx';
+import Profile from './pages/Profile.jsx';
+import AdsPage from './pages/AdsPage.jsx';
+import AdDetailsPage from './pages/AdDetailsPage.jsx';
+import AdminUsersPage from './pages/AdminUsersPage.jsx';
+import AdminSkills from './pages/AdminSkills.jsx';
+import { authService } from './services/authService.js';
+import { adminService } from './services/adminService.js';
 
 function App() {
-    const [forecasts, setForecasts] = useState();
+    const [page, setPage] = useState('login');
+    const [adId, setAdId] = useState(null);
+    const [successMessage, setSuccessMessage] = useState('');
+    const [userEmail, setUserEmail] = useState('');
+    const [isAdmin, setIsAdmin] = useState(false);
 
-    useEffect(() => {
-        populateWeatherData();
-    }, []);
-
-    const contents = forecasts === undefined
-        ? <p><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationreact">https://aka.ms/jspsintegrationreact</a> for more details.</em></p>
-        : <table className="table table-striped" aria-labelledby="tableLabel">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Temp. (C)</th>
-                    <th>Temp. (F)</th>
-                    <th>Summary</th>
-                </tr>
-            </thead>
-            <tbody>
-                {forecasts.map(forecast =>
-                    <tr key={forecast.date}>
-                        <td>{forecast.date}</td>
-                        <td>{forecast.temperatureC}</td>
-                        <td>{forecast.temperatureF}</td>
-                        <td>{forecast.summary}</td>
-                    </tr>
-                )}
-            </tbody>
-        </table>;
-
-    return (
-        <div>
-            <h1 id="tableLabel">Weather forecast</h1>
-            <p>This component demonstrates fetching data from the server.</p>
-            {contents}
-        </div>
-    );
-    
-    async function populateWeatherData() {
-        const response = await fetch('api/weatherforecast');
-        if (response.ok) {
-            const data = await response.json();
-            setForecasts(data);
-        }
+    async function logout() {
+        try { await authService.logout(); } catch { /* sesija je ionako istekla */ }
+        setSuccessMessage('');
+        setIsAdmin(false);
+        setPage('login');
     }
+
+    async function handleLoggedIn(email) {
+        setUserEmail(email);
+        try {
+            await adminService.getUsers();   // only admins get 200 here
+            setIsAdmin(true);
+        } catch {
+            setIsAdmin(false);
+        }
+        setPage('profile'); 
+    }
+
+    if (page === 'adminUsers') {
+        return <AdminUsersPage adminEmail={userEmail} onProfile={() => setPage('profile')} onLogout={logout} />;
+    }
+    if (page === 'adminSkills') {
+        return <AdminSkills onBack={() => setPage('profile')} />;
+    }
+    if (page === 'adDetails') {
+        return <AdDetailsPage key={adId} adId={adId} onBack={() => setPage('ads')} onLogout={logout} />;
+    }
+    if (page === 'ads') {
+        return <AdsPage
+            onBack={() => setPage('profile')}
+            onLogout={logout}
+            onOpenAd={id => { setAdId(id); setPage('adDetails'); }} />;
+    }
+    if (page === 'profile') {
+        return <Profile
+            isAdmin={isAdmin}
+            onOpenAds={() => setPage('ads')}
+            onOpenAdminSkills={() => setPage('adminSkills')}
+            onOpenAdminUsers={() => setPage('adminUsers')}
+            onSignedOut={() => { setSuccessMessage(''); setIsAdmin(false); setPage('login'); }} />;
+    }
+    if (page === 'register') {
+        return <Register onGoToLogin={() => setPage('login')} onRegistered={() => {
+            setSuccessMessage('Registracija uspješna! Sada se možeš prijaviti.');
+            setPage('login');
+        }} />;
+    }
+    return <Login message={successMessage} onLoggedIn={handleLoggedIn}
+        onGoToRegister={() => { setSuccessMessage(''); setPage('register'); }} />;
 }
 
 export default App;

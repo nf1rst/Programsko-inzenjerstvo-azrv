@@ -1,0 +1,21 @@
+services:
+  react-frontnd:
+    build:
+      context: ./prog-ing-azrv.client
+    ports:
+      - "5173:5173"
+    environment:
+      - BACKEND_URL=http://dotnet-backend:8000
+    depends_on:
+      - dotnet-backend
+    
+  dotnet-backend:
+    build:
+      context: ./prog-ing-azrv.Server
+    ports:
+      - "8000:8000"
+    environment:
+      - ASPNETCORE_HTTP_PORTS=8000
+      - AZRV_DATA_DIR=/data
+    volumes:
+      - ./prog-ing-azrv.Server/Data:/data
