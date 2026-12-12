@@ -24,6 +24,7 @@ namespace prog_ing_azrv.Server.Extensions
             services.AddScoped<IUserUserService, UserUserService>();
 
             services.AddScoped<IMeetingFactory, MeetingFactory>();
+            services.AddScoped<IDashboardService, DashboardService>();
 
             services.AddScoped<IProfileService, ProfileService>();
             return services;
