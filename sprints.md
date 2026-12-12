@@ -4,6 +4,10 @@ Uspostaviti slojevite backend arhitekturu (kontroler -> servis -> repo -> DBCont
 # Cilj sprinta 2 
 Omogućiti korisnicima dodavanje novih vještina u profile, omogućiti adminu dodavanje novih vještina i kategorija vještina za korisnike, omogućiti adminu pregled svih korisnika i njihovih vještina, omogućiti korisnicima pregled postojećih oglasa
 
+# Cilj sprinta 3
+Korisnicima omogućiti stvaranje rezervacija na postojećim oglasima, stvaranje oglasa sa vlastitim vještinama, pisanje recenzija nakon odrađenog termina
+Developerima omogućiti jednostavno pokretanje aplikacije kao containere uz Docker 
+
 ## Definition of Ready
 
 Svaka stavka iz backloga spremna je kad:

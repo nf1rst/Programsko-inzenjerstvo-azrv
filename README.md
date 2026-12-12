@@ -2,12 +2,28 @@
 
 ## Start aplikacije
 
-1. Otvaranje u Visual Studio 2026 (!projekt je u dotnet 10 tako da neće radit u Visual Studio 2022!)
+Oba načina pokretanja aplikacije koriste istu bazu podataka unutar prog-ing-azrv.Server/Data direktorija
+
+Dodatno mijenjanje varijabli unutar aplikacije nije potrebno - aplikacija sama prepoznaje nalazi li se u containeru ili ne
+
+#### Container start
+
+Aplikacija se od sada može pokrenuti uz Docker
+
+Sastoji se od 2 containera:
+
+- frontend: http://localhost:5173
+- backend: http://localhost:8000
+
+1. Navigacija u root projekta
+2. Aktivacija Docker Enginea
+3. `docker compose up--build`
+
+#### Lokalni ručni start 
+
+1. Otvaranje u Visual Studio 2026 (!projekt je u dotnet 10 tako da neće raditi u Visual Studio 2022!)
 2. Posavljanje prog-ing-arzv.Server kao starup project
-3. Unutar prog-ing-azrv.Server u folderu Data napravit ponovno folder Database (iako već jedan skriveno postoji - izbriši ga i napravi ponovno pod istim imenom)
-4. cd u prog-ing-arrv.Server
-5. `dotnet ef database update`
-6. Pokreni aplikaciju
+3. Pokreni aplikaciju
 
 ## Endpointovi dokumentacija
 

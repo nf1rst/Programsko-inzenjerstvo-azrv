@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.Data;
@@ -19,7 +20,6 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<AzrvContext>(opt => opt.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.RegisterRepositoryInterfaces();
 builder.Services.RegisterServiceAbstractions();
@@ -32,9 +32,25 @@ builder.Services.AddIdentityApiEndpoints<User>(o => o.Password.RequiredLength = 
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<AzrvContext>();
 
-var app = builder.Build();
 
-app.UseHttpsRedirection();
+var dataDir = builder.Configuration["AZRV_DATA_DIR"]
+    ?? Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "Data"));
+
+Directory.CreateDirectory(dataDir);
+var dbPath = Path.Combine(dataDir, "azrv.db");
+var keysPath = Path.Combine(dataDir, "keys");
+Directory.CreateDirectory(keysPath);
+
+builder.Services.AddDbContext<AzrvContext>(opt => opt.UseSqlite($"Data Source={dbPath}"));
+
+builder.Services.AddCascadingAuthenticationState();
+
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(keysPath))
+    .SetApplicationName("Azrv");
+
+
+var app = builder.Build();
 
 app.Use(async (context, next) =>
 {
@@ -45,6 +61,12 @@ app.Use(async (context, next) =>
     }
     await next();
 });
+
+using(var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AzrvContext>();
+    db.Database.Migrate();
+}
 
 await app.SeedRolesAndAdminAsync();
 
@@ -80,12 +102,9 @@ app.MapPost("/api/auth/signup", async (RegisterRequest request, UserManager<User
     return Results.Ok();
 });
 
-app.MapIdentityApi<User>();
-
 app.UseMiddleware<ExceptionHandlingMiddlware>();
 
 app.MapControllers();
-
 
 app.UseDefaultFiles();
 app.MapStaticAssets();
@@ -93,6 +112,10 @@ app.MapStaticAssets();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+}
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
 }
 
 app.MapFallbackToFile("/index.html");
