@@ -101,8 +101,8 @@ Endpointovi
 
 | Metoda | Endpoint                          | Authorize   | Opis                                                                            |
 | ------ | --------------------------------- | ----------- | ------------------------------------------------------------------------------- |
-| GET    | api/meeting/sent                  | User, Admin | Vraća sve poslane zahtjeve trenutno ulogiranog korisnika                        |
-| GET    | api/meeting/received              | User, Admin | Vraća sve zahtjeve koji su trenutno ulogiranom korisniku poslani kao primatelju |
+| GET    | api/meeting/requests/sent                  | User, Admin | Vraća sve poslane zahtjeve trenutno ulogiranog korisnika                        |
+| GET    | api/meeting/requests/received              | User, Admin | Vraća sve zahtjeve koji su trenutno ulogiranom korisniku poslani kao primatelju |
 | POST   | api/meeting/request               | User, Admin | Stvara zahtjev za meeting, odobrava ga vlasnik oglasa                           |
 | POST   | api/meeting/requests/{id}/accept  | User, Admin | Prihvaćanje poslanog zahtjeva                                                   |
 | POST   | api/meeting/requests/{id}/decline | User, Admin | Odbijanje poslanog zahtjeva                                                     |

@@ -1,9 +1,9 @@
 ﻿using prog_ing_azrv.Server.Implementations.Services;
 using prog_ing_azrv.Server.Implementations.Services.Factory;
-using prog_ing_azrv.Server.Interfaces.Repos;
+using prog_ing_azrv.Server.Implementations.Services.Observer;
 using prog_ing_azrv.Server.Interfaces.Services;
 using prog_ing_azrv.Server.Interfaces.Services.Factory;
-using System.Runtime.CompilerServices;
+using prog_ing_azrv.Server.Interfaces.Services.Observers;
 
 namespace prog_ing_azrv.Server.Extensions
 {
@@ -25,6 +25,7 @@ namespace prog_ing_azrv.Server.Extensions
 
             services.AddScoped<IMeetingFactory, MeetingFactory>();
             services.AddScoped<IDashboardService, DashboardService>();
+            services.AddScoped<IMeetingResponseObserver, CloseAdOnAcceptObserver>();
 
             services.AddScoped<IProfileService, ProfileService>();
             return services;

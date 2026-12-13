@@ -4,6 +4,7 @@ using prog_ing_azrv.Server.Exceptions;
 using prog_ing_azrv.Server.Interfaces.Repos;
 using prog_ing_azrv.Server.Interfaces.Services;
 using prog_ing_azrv.Server.Interfaces.Services.Factory;
+using prog_ing_azrv.Server.Interfaces.Services.Observers;
 using prog_ing_azrv.Server.Models;
 
 namespace prog_ing_azrv.Server.Implementations.Services
@@ -13,11 +14,13 @@ namespace prog_ing_azrv.Server.Implementations.Services
         private readonly IUnitOfWork uow;
         private readonly IMapper mapper;
         private readonly IMeetingFactory meetingFactory;
-        public MeetingService(IUnitOfWork uow, IMapper mapper, IMeetingFactory meetingFactory)
+        private readonly IEnumerable<IMeetingResponseObserver> observers;
+        public MeetingService(IUnitOfWork uow, IMapper mapper, IMeetingFactory meetingFactory, IEnumerable<IMeetingResponseObserver> observers)
         {
             this.uow = uow;
             this.mapper = mapper;
             this.meetingFactory = meetingFactory;
+            this.observers = observers;
         }
         public async Task<MeetingResult> CreateRequestAsync(string userId, int adId)
         {
@@ -63,6 +66,7 @@ namespace prog_ing_azrv.Server.Implementations.Services
             if (request is null) return MeetingResult.NotFound;
             if (request.Advertisement.UserSkill.UserID != ownerId) return MeetingResult.Forbidden;
             if (request.MeetingRequestStatus != MeetingRequestStaus.Pending) return MeetingResult.AlreadyHandled;
+            if (accept && !request.Advertisement.IsActive) return MeetingResult.Invalid;
 
             if (accept)
             {
@@ -72,6 +76,11 @@ namespace prog_ing_azrv.Server.Implementations.Services
             else
             {
                 request.MeetingRequestStatus= MeetingRequestStaus.Declined;
+            }
+
+            foreach(var o in observers)
+            {
+                await o.OnRespondedAsync(request, accept);
             }
             await uow.SaveChangesAsync();
             return MeetingResult.Success;
