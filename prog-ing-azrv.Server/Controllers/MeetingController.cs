@@ -59,9 +59,9 @@ namespace prog_ing_azrv.Server.Controllers
             return Ok(await meetingService.GetMeetingsAsync(UserId));
         }
 
-        private async Task<IActionResult> Respond(int id, bool accept)
+        private async Task<IActionResult> Respond(int requestId, bool accept)
         {
-            return await meetingService.RespondAsync(UserId, id, accept) switch
+            return await meetingService.RespondAsync(UserId, requestId, accept) switch
             {
                 MeetingResult.Success => NoContent(),
                 MeetingResult.NotFound => NotFound(),
