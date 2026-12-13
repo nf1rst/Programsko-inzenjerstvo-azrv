@@ -96,7 +96,17 @@ namespace prog_ing_azrv.Server.Data
                 .WithMany(m => m.MeetingReviews)
                 .HasForeignKey(m => m.MeetingId);
 
-     
+            builder.Entity<MeetingReview>()
+                .HasOne(r => r.Reviewer).WithMany()
+                .HasForeignKey(r => r.ReviewerID).OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<MeetingReview>()
+                .HasOne(r => r.ReviewedUser).WithMany()
+                .HasForeignKey(r => r.ReviewedUserID).OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<MeetingReview>()
+                .HasIndex(r => new { r.MeetingId, r.ReviewerID }).IsUnique();
+
             //////////////////////// ENUM INSERTION ////////////////////////
             builder.Entity<FriendshipStatus>()
                 .HasData(

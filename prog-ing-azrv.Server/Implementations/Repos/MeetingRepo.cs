@@ -12,6 +12,16 @@ namespace prog_ing_azrv.Server.Implementations.Repos
         {
             this.context = context;
         }
+
+        public async Task<Meeting?> GetByIdWithDetailsAsync(int id)
+        {
+            return await context.Meetings
+                .Include(m => m.MeetingRequest)
+                    .ThenInclude(mr => mr.Advertisement)
+                    .ThenInclude(a => a.UserSkill)
+                .FirstOrDefaultAsync(m => m.Id == id);
+        }
+
         public async Task<ICollection<Meeting>> GetForUserAsync(string userId)
         {
             return await context.Meetings

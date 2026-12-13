@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
-using prog_ing_azrv.Server.DTOs;
 using prog_ing_azrv.Server.DTOs.Meetings;
+using prog_ing_azrv.Server.DTOs.Reviews;
 using prog_ing_azrv.Server.Exceptions;
 using prog_ing_azrv.Server.Interfaces.Repos;
 using prog_ing_azrv.Server.Interfaces.Services;

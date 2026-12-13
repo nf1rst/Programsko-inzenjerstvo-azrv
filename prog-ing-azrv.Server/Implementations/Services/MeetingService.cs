@@ -34,6 +34,21 @@ namespace prog_ing_azrv.Server.Implementations.Services
             return MeetingResult.Success;
         }
 
+        public async Task<MeetingResult> FinishAsync(string userId, int meetingId)
+        {
+            var meeting = await uow.Meetings.GetByIdWithDetailsAsync(meetingId);
+            if (meeting is null) return MeetingResult.NotFound;
+
+            var requesterId = meeting.MeetingRequest.RequesterID;
+            var ownerId = meeting.MeetingRequest.Advertisement.UserSkill.UserID;
+            if (userId != requesterId && userId != ownerId) return MeetingResult.Forbidden;
+            if (meeting.MeetingStatus == MeetingStatus.Done) return MeetingResult.AlreadyHandled;
+
+            meeting.MeetingStatus = MeetingStatus.Done;
+            await uow.SaveChangesAsync();
+            return MeetingResult.Success;
+        }
+
         public async Task<ICollection<MeetingDTO>> GetMeetingsAsync(string userId)
         {
             var meetingsDTOs = (await uow.Meetings.GetForUserAsync(userId)).Select(m => new MeetingDTO
@@ -41,9 +56,10 @@ namespace prog_ing_azrv.Server.Implementations.Services
                 Id = m.Id,
                 SkillName = m.MeetingRequest.Advertisement.UserSkill.Skill.Name,
                 Mode = m.MeetingRequest.Advertisement.Mode.ToString(),
-                OwnerName=m.MeetingRequest.Advertisement.UserSkill.User.UserName,
-                RequesterName=m.MeetingRequest.Requester.UserName,
-                CreatedAt = m.CreatedAt
+                OwnerName = m.MeetingRequest.Advertisement.UserSkill.User.UserName,
+                RequesterName = m.MeetingRequest.Requester.UserName,
+                CreatedAt = m.CreatedAt,
+                MeetingStatus = m.MeetingStatus.ToString()
             }).ToList();
             return meetingsDTOs;
         }

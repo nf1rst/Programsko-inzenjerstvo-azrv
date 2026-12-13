@@ -8,5 +8,6 @@
         public string OwnerName { get; set; } = "";
         public string RequesterName { get; set; } = "";
         public DateTime CreatedAt { get; set; }
+        public string MeetingStatus { get; set; } = "";
     }
 }

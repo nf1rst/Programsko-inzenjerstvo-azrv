@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using prog_ing_azrv.Server.DTOs;
+using prog_ing_azrv.Server.DTOs.Reviews;
 using prog_ing_azrv.Server.Interfaces.Services;
 
 namespace prog_ing_azrv.Server.Controllers
