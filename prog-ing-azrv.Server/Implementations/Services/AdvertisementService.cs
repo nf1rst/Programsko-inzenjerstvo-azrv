@@ -25,11 +25,12 @@ namespace prog_ing_azrv.Server.Implementations.Services
             if (userSkill is null) throw new NoSuchInstanceException("No instance of userSkill was found");
             Advertisement ad = new Advertisement()
             {
-                UserSkillId=userSkill.Id,
-                AdStatus=AdStatus.Active,
-                Description=dto.Description,
-                Mode=dto.Mode,
-                LocationId=dto.LocationId
+                UserSkillId = userSkill.Id,
+                AdStatus = AdStatus.Active,
+                Description = dto.Description,
+                Mode = dto.Mode,
+                LocationId = dto.LocationId,
+                IsActive = true
             };
             await uow.Advertisements.CreateAsync(ad);
             await uow.SaveChangesAsync();

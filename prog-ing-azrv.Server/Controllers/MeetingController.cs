@@ -24,13 +24,21 @@ namespace prog_ing_azrv.Server.Controllers
         public async Task<IActionResult> RequestMeeting(CreateMeetingRequestDTO dto)
         {
             if (UserId is null) return Unauthorized();
-            await meetingService.CreateRequestAsync(UserId, dto.AdId);
-            return Created();
+
+            var result = await meetingService.CreateRequestAsync(UserId, dto.AdId);
+            return result switch
+            {
+                MeetingResult.Success => Created(),
+                MeetingResult.Duplicate => Conflict("You already have a pending request for this ad."),
+                MeetingResult.Invalid => BadRequest("This ad is not active."),
+                _ => BadRequest()
+            };
         }
 
         [HttpGet("requests/sent")]
         public async Task<IActionResult> Sent()
         {
+            if (UserId is null) return Unauthorized();
             return Ok(await meetingService.GetSentAsync(UserId));
         }
 
@@ -61,11 +69,13 @@ namespace prog_ing_azrv.Server.Controllers
 
         private async Task<IActionResult> Respond(int requestId, bool accept)
         {
+            if (UserId is null) return Unauthorized();
             return await meetingService.RespondAsync(UserId, requestId, accept) switch
             {
                 MeetingResult.Success => NoContent(),
                 MeetingResult.NotFound => NotFound(),
-                MeetingResult.Forbidden => Forbid(),
+                MeetingResult.Forbidden => StatusCode(403, "Only the owner of the ad can answer this request."),
+                MeetingResult.Invalid => Conflict("This ad is no longer active."),
                 _ => Conflict("This request has already been answered.")
             };
         }
