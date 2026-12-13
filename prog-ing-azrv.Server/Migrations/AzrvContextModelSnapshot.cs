@@ -400,6 +400,9 @@ namespace prog_ing_azrv.Server.Migrations
                     b.Property<int>("MeetingRequestId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("MeetingStatus")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
 
                     b.HasIndex("MeetingRequestId")
@@ -442,6 +445,9 @@ namespace prog_ing_azrv.Server.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
@@ -451,9 +457,22 @@ namespace prog_ing_azrv.Server.Migrations
                     b.Property<int>("MeetingId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ReviewedUserID")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ReviewerID")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("MeetingId");
+                    b.HasIndex("ReviewedUserID");
+
+                    b.HasIndex("ReviewerID");
+
+                    b.HasIndex("MeetingId", "ReviewerID")
+                        .IsUnique();
 
                     b.ToTable("MeetingReviews");
                 });
@@ -738,7 +757,23 @@ namespace prog_ing_azrv.Server.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("prog_ing_azrv.Server.Models.User", "ReviewedUser")
+                        .WithMany()
+                        .HasForeignKey("ReviewedUserID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("prog_ing_azrv.Server.Models.User", "Reviewer")
+                        .WithMany()
+                        .HasForeignKey("ReviewerID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("Meeting");
+
+                    b.Navigation("ReviewedUser");
+
+                    b.Navigation("Reviewer");
                 });
 
             modelBuilder.Entity("prog_ing_azrv.Server.Models.Skill", b =>

@@ -18,6 +18,16 @@ namespace prog_ing_azrv.Server.Implementations.Repos
             return Task.CompletedTask;
         }
 
+        public Task<bool> ExistsAsync(int meetingId, string reviewerId) =>
+            context.Set<MeetingReview>().AnyAsync(r => r.MeetingId == meetingId && r.ReviewerID == reviewerId);
+
+        public Task<List<MeetingReview>> GetAboutUserAsync(string userId) =>
+            context.Set<MeetingReview>().AsNoTracking()
+                .Include(r => r.Reviewer)
+                .Where(r => r.ReviewedUserID == userId)
+                .OrderByDescending(r => r.CreatedAt)
+                .ToListAsync();
+
         public async Task<ICollection<MeetingReview>> GetAllMeetingsAsync()
         {
             return await context.MeetingReviews.ToListAsync();

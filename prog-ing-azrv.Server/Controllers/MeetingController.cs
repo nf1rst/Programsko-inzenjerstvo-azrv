@@ -34,6 +34,18 @@ namespace prog_ing_azrv.Server.Controllers
                 _ => BadRequest()
             };
         }
+        [HttpPost("{id:int}/finish")]
+        public async Task<IActionResult> Finish(int id)
+        {
+            if (UserId is null) return Unauthorized();
+            return await meetingService.FinishAsync(UserId, id) switch
+            {
+                MeetingResult.Success => NoContent(),
+                MeetingResult.NotFound => NotFound(),
+                MeetingResult.Forbidden => StatusCode(403, "Only the two participants can finish this meeting."),
+                _ => Conflict("This meeting is already finished.")
+            };
+        }
 
         [HttpGet("requests/sent")]
         public async Task<IActionResult> Sent()
