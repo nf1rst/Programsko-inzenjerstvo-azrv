@@ -58,7 +58,7 @@ Endpointovi
 | GET    | api/advertisement/search | User, Admin | Vraća sve aktivne oglase po skillId i mode                     |
 | GET    | api/advertisement/{id}   | User, Admin | Vraća detalje jednog oglasa po id-u (404 ako ne postoji)       |
 | GET    | api/advertisement/create-options | User, Admin | Vještine iz moje liste ponude i lokacije za formu novog oglasa |
-| POST   | api/advertisement/create | User, Admin | Stvaranje oglasa za vještinu iz vlastite liste ponude (korisnik se uzima iz prijave, `userId` iz tijela se ignorira) |
+| POST   | api/advertisement/create | User, Admin | Stvaranje oglasa za vještinu iz vlastite liste ponude (korisnik se uzima iz prijave, `userId` iz tijela se ignorira) |                                              |
 | DELETE | api/advertisement/delete | User, Admin | Brisanje oglasa                                                |
 
 ### 4. SkillCategory Controller
@@ -126,6 +126,13 @@ Endpointovi
 | ------ | --------------------------------- | ----------- | ------------------------------------------------------------------------------- |
 | GET    | api/dashboard/{userId}             |  Admin |  Vraća korisnikov profil, poslane i dobivene requestove te listu dogovora(meetings)                       |
 
+## Oblikovni obrasci – recenzije korisnika (Bartol, SCRUM-43)
+
+| Kategorija | Obrazac | Datoteka | Problem | Zašto baš taj obrazac |
+| ---------- | ------- | -------- | ------- | --------------------- |
+| Kreacijski | Singleton | `prog-ing-azrv.client/src/services/reviewService.js` | Više dijelova aplikacije (forma za recenziju i pregled recenzija) treba isti pristup API-ju za recenzije. | JS modul se učita samo jednom, pa cijela aplikacija koristi jednu instancu `reviewService` s jednom točkom pristupa. |
+| Strukturni | Adapter | `prog-ing-azrv.client/src/utils/reviewAdapter.js` | Backend vraća `MeetingReviewDTO` (ocjena kao broj, datum kao ISO string, opis može biti `null`), a UI treba zvjezdice, hrvatski datum i tekst. | Prevodi sučelje backenda u oblik koji komponenta očekuje, bez mijenjanja backenda ili komponente. |
+| Ponašajni | Strategy | `prog-ing-azrv.client/src/utils/reviewSorts.js` | Recenzije se sortiraju na više načina (najnovije, najbolja, najlošija ocjena), a korisnik bira u runtimeu. | Svaki način sortiranja je zamjenjiva strategija; nova strategija je novi unos u `REVIEW_SORTS`, a `UserReviewsPage` se ne mijenja. |
 ## Oblikovni obrasci (objava oglasa)
 
 Backend je u C#-u. Svaki obrazac ima: klasu, problem koji rješava i zašto baš taj obrazac.
