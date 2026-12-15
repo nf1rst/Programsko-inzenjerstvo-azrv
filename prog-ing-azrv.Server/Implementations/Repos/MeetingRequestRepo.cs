@@ -13,7 +13,10 @@ namespace prog_ing_azrv.Server.Implementations.Repos
             .Include(r => r.Advertisement)
             .Include(r => r.Advertisement)
                 .ThenInclude(a => a.UserSkill)
-                    .ThenInclude(us => us.Skill);
+                    .ThenInclude(us => us.Skill)
+            .Include(r => r.Advertisement)
+                .ThenInclude(a => a.UserSkill)
+                    .ThenInclude(us => us.User);
         public MeetingRequestRepo(AzrvContext context)
         {
             this.context = context;

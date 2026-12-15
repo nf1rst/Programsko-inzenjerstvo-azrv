@@ -58,3 +58,37 @@
     .ads-thumb-large { max-width: 220px; }
 }
 .ads-author-reviews { margin-left: auto; padding: 8px 18px; border: 0; border-radius: 10px; background: #ffc900; color: #000; font-weight: 600; cursor: pointer; }
+
+/* Zahtjev za sastanak */
+.ads-request { display: flex; flex-direction: column; gap: 10px; }
+.ads-request-button { padding: 12px 24px; border: 0; border-radius: 20px; background: #2a8a22; color: #fff; font-size: 16px; font-weight: 600; }
+.ads-request-button:hover:not(:disabled) { background: #31a128; }
+.ads-request-button:disabled { opacity: 0.6; cursor: default; }
+.ads-request-badge { align-self: flex-start; padding: 10px 20px; border-radius: 20px; background: #1f4d1c; color: #bdf0b7; font-size: 15px; font-weight: 600; }
+.ads-request-message { margin: 0; padding: 10px 14px; border-radius: 10px; background: #303030; color: #ddd; font-size: 14px; }
+.ads-request-error { background: #822b32; color: #fff; }
+.ads-request-note { margin: 0; padding: 10px 14px; border-radius: 10px; background: #303030; color: #aaa; font-size: 14px; }
+
+/* Zahtjevi za sastanak */
+.ads-tabs { display: flex; justify-content: center; gap: 8px; margin: 20px 0; }
+.ads-tab { padding: 8px 24px; border: 0; border-radius: 20px; background: #303030; color: #ddd; font-size: 15px; }
+.ads-tab:hover { background: #3a3a3a; }
+.ads-tab-active { background: #ffc900; color: #000; font-weight: 600; }
+.ads-req-card { display: grid; grid-template-columns: 56px minmax(160px, 1fr) auto auto; align-items: center; gap: 18px; padding: 10px 14px; border-radius: 10px; background: #303030; }
+.ads-req-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ads-req-title { font-size: 17px; }
+.ads-req-meta { color: #bbb; font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+.ads-req-status { padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.ads-req-status-pending { background: #ffd000; color: #000; }
+.ads-req-status-accepted { background: #1f4d1c; color: #bdf0b7; }
+.ads-req-status-declined { background: #4d1f22; color: #f0b7bb; }
+.ads-req-actions { display: flex; gap: 8px; }
+.ads-req-accept { padding: 6px 18px; border: 0; border-radius: 20px; background: #2a8a22; color: #fff; font-size: 14px; }
+.ads-req-decline { padding: 6px 18px; border: 0; border-radius: 20px; background: #ff3540; color: #fff; font-size: 14px; }
+.ads-req-accept:disabled, .ads-req-decline:disabled { opacity: 0.6; cursor: default; }
+.ads-req-message { margin: 0 0 16px; padding: 10px 14px; border-radius: 10px; background: #303030; color: #ddd; font-size: 14px; text-align: center; }
+
+@media (max-width: 860px) {
+    .ads-req-card { grid-template-columns: 56px 1fr auto; row-gap: 10px; }
+    .ads-req-actions { grid-column: 2 / 4; justify-content: flex-end; }
+}
