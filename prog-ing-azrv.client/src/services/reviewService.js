@@ -5,5 +5,6 @@ export const reviewService = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(review)
-    })
+    }),
+    getAboutUser: userId => request(`/api/meetingReview/about/${userId}`)
 };

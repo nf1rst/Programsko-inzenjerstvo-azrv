@@ -58,7 +58,6 @@
     .ads-thumb-large { max-width: 220px; }
 }
 
-
 /* Kreiranje oglasa */
 .ads-create-actions { display: flex; justify-content: flex-end; margin: 14px 0; }
 .ads-create-button, .ads-create-form-actions button, .ads-create-close {
@@ -77,3 +76,6 @@
 .ads-create-form-actions button[type="button"], .ads-create-close { background: #666; }
 .ads-create-close { margin-top: 12px; }
 .ads-create-success { text-align: center; color: #9ee59a; }
+
+/* Recenzije autora */
+.ads-author-reviews { margin-left: auto; padding: 8px 18px; border: 0; border-radius: 10px; background: #ffc900; color: #000; font-weight: 600; cursor: pointer; }

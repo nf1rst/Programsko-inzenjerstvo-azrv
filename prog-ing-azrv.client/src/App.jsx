@@ -7,12 +7,14 @@ import AdDetailsPage from './pages/AdDetailsPage.jsx';
 import AdminUsersPage from './pages/AdminUsersPage.jsx';
 import AdminSkills from './pages/AdminSkills.jsx';
 import ReviewPage from './pages/ReviewPage.jsx';
+import UserReviewsPage from './pages/UserReviewsPage.jsx';
 import { authService } from './services/authService.js';
 import { adminService } from './services/adminService.js';
 
 function App() {
     const [page, setPage] = useState('login');
     const [adId, setAdId] = useState(null);
+    const [reviewUser, setReviewUser] = useState(null);
     const [successMessage, setSuccessMessage] = useState('');
     const [userEmail, setUserEmail] = useState('');
     const [isAdmin, setIsAdmin] = useState(false);
@@ -44,8 +46,12 @@ function App() {
     if (page === 'reviews') {
         return <ReviewPage onBack={() => setPage('profile')} />;
     }
+    if (page === 'userReviews') {
+        return <UserReviewsPage userId={reviewUser.id} userName={reviewUser.name} onBack={() => setPage('adDetails')} />;
+    }
     if (page === 'adDetails') {
-        return <AdDetailsPage key={adId} adId={adId} onBack={() => setPage('ads')} onLogout={logout} />;
+        return <AdDetailsPage key={adId} adId={adId} onBack={() => setPage('ads')} onLogout={logout}
+            onOpenReviews={(id, name) => { setReviewUser({ id, name }); setPage('userReviews'); }} />;
     }
     if (page === 'ads') {
         return <AdsPage
