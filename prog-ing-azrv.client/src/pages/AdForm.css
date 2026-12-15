@@ -1,0 +1,16 @@
+/* Stilovi forme "Novi oglas" (nadopunjuju Ads.css) */
+.ads-primary { padding: 8px 20px; border: 0; border-radius: 20px; background: #2a8a22; color: #fff; font-size: 14px; }
+.ads-secondary { padding: 8px 20px; border: 0; border-radius: 20px; background: #ddd; color: #000; font-size: 14px; }
+.ads-link { align-self: flex-start; padding: 0; border: 0; background: none; color: #ffd000; font-size: 14px; }
+.ads-page button:disabled { opacity: .6; cursor: default; }
+.ads-note { margin: 12px 0 0; color: #bfe8bb; font-size: 14px; }
+.ads-note-error { color: #ff9aa0; }
+
+.ads-form { display: flex; flex-direction: column; gap: 16px; max-width: 560px; margin: 28px auto 0; }
+.ads-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #ddd; }
+.ads-form select, .ads-form input, .ads-form textarea { padding: 8px 10px; border: 0; border-radius: 6px; background: #d9d9d9; color: #000; font: inherit; }
+.ads-form textarea { resize: vertical; }
+.ads-form small { align-self: flex-end; color: #aaa; }
+.ads-inline { display: flex; flex-wrap: wrap; gap: 8px; }
+.ads-inline input { flex: 1 1 200px; }
+.ads-submit { align-self: flex-start; padding: 10px 28px; font-size: 16px; }

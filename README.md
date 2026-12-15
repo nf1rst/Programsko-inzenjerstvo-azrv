@@ -57,7 +57,8 @@ Endpointovi
 | GET    | api/advertisement/active | User, Admin | Vraća sve aktivne oglase sortirane padajuće po datumu nastanka |
 | GET    | api/advertisement/search | User, Admin | Vraća sve aktivne oglase po skillId i mode                     |
 | GET    | api/advertisement/{id}   | User, Admin | Vraća detalje jednog oglasa po id-u (404 ako ne postoji)       |
-| POST   | api/advertisement/create | User, Admin | Stvaranje oglasa                                               |
+| GET    | api/advertisement/create-options | User, Admin | Vještine iz moje liste ponude i lokacije za formu novog oglasa |
+| POST   | api/advertisement/create | User, Admin | Stvaranje oglasa za vještinu iz vlastite liste ponude (korisnik se uzima iz prijave, `userId` iz tijela se ignorira) |
 | DELETE | api/advertisement/delete | User, Admin | Brisanje oglasa                                                |
 
 ### 4. SkillCategory Controller
@@ -125,10 +126,21 @@ Endpointovi
 | ------ | --------------------------------- | ----------- | ------------------------------------------------------------------------------- |
 | GET    | api/dashboard/{userId}             |  Admin |  Vraća korisnikov profil, poslane i dobivene requestove te listu dogovora(meetings)                       |
 
-## Oblikovni obrasci – recenzije korisnika (Bartol, SCRUM-43)
+## Oblikovni obrasci (objava oglasa)
 
-| Kategorija | Obrazac | Datoteka | Problem | Zašto baš taj obrazac |
-| ---------- | ------- | -------- | ------- | --------------------- |
-| Kreacijski | Singleton | `prog-ing-azrv.client/src/services/reviewService.js` | Više dijelova aplikacije (forma za recenziju i pregled recenzija) treba isti pristup API-ju za recenzije. | JS modul se učita samo jednom, pa cijela aplikacija koristi jednu instancu `reviewService` s jednom točkom pristupa. |
-| Strukturni | Adapter | `prog-ing-azrv.client/src/utils/reviewAdapter.js` | Backend vraća `MeetingReviewDTO` (ocjena kao broj, datum kao ISO string, opis može biti `null`), a UI treba zvjezdice, hrvatski datum i tekst. | Prevodi sučelje backenda u oblik koji komponenta očekuje, bez mijenjanja backenda ili komponente. |
-| Ponašajni | Strategy | `prog-ing-azrv.client/src/utils/reviewSorts.js` | Recenzije se sortiraju na više načina (najnovije, najbolja, najlošija ocjena), a korisnik bira u runtimeu. | Svaki način sortiranja je zamjenjiva strategija; nova strategija je novi unos u `REVIEW_SORTS`, a `UserReviewsPage` se ne mijenja. |
+Backend je u C#-u. Svaki obrazac ima: klasu, problem koji rješava i zašto baš taj obrazac.
+
+### Builder (kreacijski): `Implementations/Services/Builder/AdvertisementBuilder.cs`
+
+- **Problem:** oglas ima više polja (vještina, način razmjene, lokacija, opis) i pravila među njima (način razmjene mora biti valjan, lokacija obavezna, opis najviše 500 znakova). Prije su se polja slagala inline u servisu, bez provjere.
+- **Zašto Builder:** `Build()` provjeri pravila prije nego objekt nastane, a koraci su imenovani (`For(...).WithMode(...).AtLocation(...)`). Obavezna vještina ide u konstruktor, ostalo ima zadane vrijednosti. Koristi ga `AdvertisementService.CreateAdAsync`.
+
+### Facade (strukturni): `Implementations/Services/Facade/AdPublishingFacade.cs`
+
+- **Problem:** forma "Novi oglas" treba ponuđene vještine korisnika, lokacije i objavu oglasa, a to su tri različita servisa. Kontroler i klijent ne bi smjeli znati taj redoslijed.
+- **Zašto Facade:** `IAdPublishingFacade` nudi dvije metode (`GetCreateOptionsAsync`, `PublishAsync`) i samo orkestrira `IUserSkillService`, `ILocationService` i `IAdvertisementService`. Dodatno osigurava da se oglas uvijek objavljuje u ime prijavljenog korisnika. Servisi ostaju dostupni za drugu uporabu.
+
+### Chain of Responsibility (ponašajni): `Implementations/Services/Rules/*`
+
+- **Problem:** uvjeti za objavu (vještina je iz liste ponude, lokacija postoji) zahtijevaju upite na bazu i rasli bi kao niz if-ova u servisu.
+- **Zašto lanac pravila:** svako pravilo je klasa koja implementira `IAdPublishingRule` i baci iznimku ako ne prolazi; prvo koje odbije zaustavlja lanac. Servis prolazi kroz njih redom registracije u `ServiceRegistrationExtension`. Novo pravilo je nova klasa i jedna registracija, bez izmjene servisa. Ovo je varijanta lanca u obliku DI popisa (kao validatori ili middleware).
