@@ -124,3 +124,11 @@ Endpointovi
 | Metoda | Endpoint                          | Authorize   | Opis                                                                            |
 | ------ | --------------------------------- | ----------- | ------------------------------------------------------------------------------- |
 | GET    | api/dashboard/{userId}             |  Admin |  Vraća korisnikov profil, poslane i dobivene requestove te listu dogovora(meetings)                       |
+
+## Oblikovni obrasci – recenzije korisnika (Bartol, SCRUM-43)
+
+| Kategorija | Obrazac | Datoteka | Problem | Zašto baš taj obrazac |
+| ---------- | ------- | -------- | ------- | --------------------- |
+| Kreacijski | Singleton | `prog-ing-azrv.client/src/services/reviewService.js` | Više dijelova aplikacije (forma za recenziju i pregled recenzija) treba isti pristup API-ju za recenzije. | JS modul se učita samo jednom, pa cijela aplikacija koristi jednu instancu `reviewService` s jednom točkom pristupa. |
+| Strukturni | Adapter | `prog-ing-azrv.client/src/utils/reviewAdapter.js` | Backend vraća `MeetingReviewDTO` (ocjena kao broj, datum kao ISO string, opis može biti `null`), a UI treba zvjezdice, hrvatski datum i tekst. | Prevodi sučelje backenda u oblik koji komponenta očekuje, bez mijenjanja backenda ili komponente. |
+| Ponašajni | Strategy | `prog-ing-azrv.client/src/utils/reviewSorts.js` | Recenzije se sortiraju na više načina (najnovije, najbolja, najlošija ocjena), a korisnik bira u runtimeu. | Svaki način sortiranja je zamjenjiva strategija; nova strategija je novi unos u `REVIEW_SORTS`, a `UserReviewsPage` se ne mijenja. |

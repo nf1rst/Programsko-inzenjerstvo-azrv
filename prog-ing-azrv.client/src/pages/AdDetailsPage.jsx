@@ -6,7 +6,7 @@ import TopBar from '../components/TopBar.jsx';
 import { useAd } from '../hooks/useAds.js';
 import { formatDate, formatMode } from '../utils/adFormat.js';
 
-export default function AdDetailsPage({ adId, onBack, onLogout }) {
+export default function AdDetailsPage({ adId, onBack, onLogout, onOpenReviews }) {
     const { data: ad, error, loading } = useAd(adId);
 
     return <main className="ads-page">
@@ -28,7 +28,7 @@ export default function AdDetailsPage({ adId, onBack, onLogout }) {
                         <dt>Objavljeno</dt><dd>{formatDate(ad.createdAt)}</dd>
                     </dl>
                 </section>
-                <AuthorCard userName={ad.userName} />
+                <AuthorCard userName={ad.userName} onReviews={() => onOpenReviews(ad.userId, ad.userName)} />
             </div>
         </div>}
     </main>;
