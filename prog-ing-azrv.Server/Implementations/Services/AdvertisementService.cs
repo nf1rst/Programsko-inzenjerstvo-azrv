@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using prog_ing_azrv.Server.DTOs.Advertisements;
 using prog_ing_azrv.Server.Exceptions;
 using prog_ing_azrv.Server.Interfaces.Repos;
@@ -19,10 +19,15 @@ namespace prog_ing_azrv.Server.Implementations.Services
             this.mapper = mapper;
         }
 
-        public async Task<AdDTO> CreateAdAsync(ManipulateAdDTO dto)
+        public async Task<AdDTO> CreateAdAsync(string userId, ManipulateAdDTO dto)
         {
-            UserSkill userSkill = await uow.UserSkills.GetUserSkillByUserIdAndSkillId(dto.UserId, dto.SkillId);
-            if (userSkill is null) throw new NoSuchInstanceException("No instance of userSkill was found");
+            // Oglas se smije povezati samo s vještinom iz vlastite liste ponude (WantedStatusId = 2).
+            var userSkills = await uow.UserSkills.GetUserSkillsByUserIdAsync(userId);
+            UserSkill? userSkill = userSkills.FirstOrDefault(us =>
+                us.SkillID == dto.SkillId && us.WantedStatusId == 2);
+
+            if (userSkill is null)
+                throw new NoSuchInstanceException("Odabrana vještina nije na tvojoj listi ponude.");
             Advertisement ad = new Advertisement()
             {
                 UserSkillId = userSkill.Id,
@@ -34,7 +39,9 @@ namespace prog_ing_azrv.Server.Implementations.Services
             };
             await uow.Advertisements.CreateAsync(ad);
             await uow.SaveChangesAsync();
-            return mapper.Map<AdDTO>(ad);
+
+            var createdAd = await uow.Advertisements.GetByIdWithDetailsAsync(ad.Id);
+            return mapper.Map<AdDTO>(createdAd);
         }
 
         public async Task DeleteAdAsync(int id)

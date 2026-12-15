@@ -57,3 +57,23 @@
     .ads-details { grid-template-columns: 1fr; }
     .ads-thumb-large { max-width: 220px; }
 }
+
+
+/* Kreiranje oglasa */
+.ads-create-actions { display: flex; justify-content: flex-end; margin: 14px 0; }
+.ads-create-button, .ads-create-form-actions button, .ads-create-close {
+    border: 0; border-radius: 20px; padding: 9px 18px; background: #2a8a22; color: #fff; font-size: 14px;
+}
+.ads-create-panel { max-width: 680px; margin: 16px auto 24px; padding: 22px; border-radius: 14px; background: #303030; }
+.ads-create-panel h2 { margin: 0 0 18px; }
+.ads-create-form { display: grid; gap: 14px; }
+.ads-create-form label { display: grid; gap: 6px; color: #eee; font-size: 14px; }
+.ads-create-form select, .ads-create-form textarea {
+    width: 100%; padding: 10px; border: 1px solid #666; border-radius: 6px; background: #eee; color: #111; font: inherit;
+}
+.ads-create-form textarea { min-height: 100px; resize: vertical; }
+.ads-create-form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ads-create-form-actions button:disabled { opacity: .55; cursor: not-allowed; }
+.ads-create-form-actions button[type="button"], .ads-create-close { background: #666; }
+.ads-create-close { margin-top: 12px; }
+.ads-create-success { text-align: center; color: #9ee59a; }

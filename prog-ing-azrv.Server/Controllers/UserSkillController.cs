@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using prog_ing_azrv.Server.DTOs.UserSkill;
 using prog_ing_azrv.Server.Interfaces.Services;
@@ -24,6 +24,14 @@ namespace prog_ing_azrv.Server.Controllers
         {
             if (UserId is null) return Unauthorized();
             return Ok(await userSkillService.GetMineAsync(UserId));
+        }
+
+        [HttpGet("offers")]
+        public async Task<IActionResult> GetMyOffers()
+        {
+            if (UserId is null) return Unauthorized();
+            var offers = await userSkillService.GetMineAsync(UserId);
+            return Ok(offers.Where(skill => skill.Status == 2));
         }
 
         [HttpPost("create")]

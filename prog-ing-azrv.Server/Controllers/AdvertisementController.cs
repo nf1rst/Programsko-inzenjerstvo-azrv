@@ -1,10 +1,11 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using prog_ing_azrv.Server.DTOs.Advertisements;
 using prog_ing_azrv.Server.Interfaces.Services;
 using prog_ing_azrv.Server.Models;
+using System.Security.Claims;
 
 namespace prog_ing_azrv.Server.Controllers
 {
@@ -39,11 +40,15 @@ namespace prog_ing_azrv.Server.Controllers
             var ads = await advertisementService.GetActiveAdsAsync(skillId, mode);
             return Ok(ads);
         }
+        private string? UserId => User.FindFirstValue(ClaimTypes.NameIdentifier);
+
         [HttpPost("create")]
-        public async Task<IActionResult> CreateAd(ManipulateAdDTO dto)
+        public async Task<IActionResult> CreateAd([FromBody] ManipulateAdDTO dto)
         {
-            var ad = await advertisementService.CreateAdAsync(dto);
-            return Created();
+            if (UserId is null) return Unauthorized();
+
+            var ad = await advertisementService.CreateAdAsync(UserId, dto);
+            return CreatedAtAction(nameof(GetById), new { id = ad.Id });
         }
         [HttpDelete("/delete/{id}")]
         public async Task<IActionResult> DeleteAd([FromQuery]int id)
