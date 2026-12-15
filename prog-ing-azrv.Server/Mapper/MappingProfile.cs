@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
-using prog_ing_azrv.Server.DTOs;
 using prog_ing_azrv.Server.DTOs.Advertisements;
 using prog_ing_azrv.Server.DTOs.Location;
 using prog_ing_azrv.Server.DTOs.Meetings;
+using prog_ing_azrv.Server.DTOs.Reviews;
 using prog_ing_azrv.Server.DTOs.SkillCategory;
 using prog_ing_azrv.Server.DTOs.Skills;
 using prog_ing_azrv.Server.DTOs.UserUser;

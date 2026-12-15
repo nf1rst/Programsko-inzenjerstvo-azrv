@@ -17,13 +17,13 @@ Sastoji se od 2 containera:
 
 1. Navigacija u root projekta
 2. Aktivacija Docker Enginea
-3. `docker compose up--build`
+3. `docker compose up --build`
 
 #### Lokalni ručni start 
 
 1. Otvaranje u Visual Studio 2026 (!projekt je u dotnet 10 tako da neće raditi u Visual Studio 2022!)
-2. Posavljanje prog-ing-arzv.Server kao starup project
-3. Pokreni aplikaciju
+2. Posavljanje prog-ing-arzv.Server kao startup project
+3. Pokretanje aplikacije
 
 ## Endpointovi dokumentacija
 
@@ -101,18 +101,34 @@ Endpointovi
 
 | Metoda | Endpoint                          | Authorize   | Opis                                                                            |
 | ------ | --------------------------------- | ----------- | ------------------------------------------------------------------------------- |
-| GET    | api/meeting/sent                  | User, Admin | Vraća sve poslane zahtjeve trenutno ulogiranog korisnika                        |
-| GET    | api/meeting/received              | User, Admin | Vraća sve zahtjeve koji su trenutno ulogiranom korisniku poslani kao primatelju |
+| GET    | api/meeting/requests/sent                  | User, Admin | Vraća sve poslane zahtjeve trenutno ulogiranog korisnika                        |
+| GET    | api/meeting/requests/received              | User, Admin | Vraća sve zahtjeve koji su trenutno ulogiranom korisniku poslani kao primatelju |
 | POST   | api/meeting/request               | User, Admin | Stvara zahtjev za meeting, odobrava ga vlasnik oglasa                           |
 | POST   | api/meeting/requests/{id}/accept  | User, Admin | Prihvaćanje poslanog zahtjeva                                                   |
 | POST   | api/meeting/requests/{id}/decline | User, Admin | Odbijanje poslanog zahtjeva                                                     |
 | GET    | api/meeting/mine                  | User, Admin | Potvrđeni meetings of trenutno ulogiranog korisnika                             |
+| POST    | api/meeting/{id}/finish                  | User, Admin | Označava meeting kao završen (bilo koji user koji je sudjelovao u meetingu)                             |
 
 ## 8. Meeting Review Controller
 
 | Metoda | Endpoint                          | Authorize   | Opis                                                                            |
 | ------ | --------------------------------- | ----------- | ------------------------------------------------------------------------------- |
-| GET    | api/meetingReview/all             | User, Admin |  Vraća sve recenzije u sustavu                       |
-| GET    | api/meetingReview/{id}              | User, Admin | Vraća recenziju po ID oznaci |
+| GET    | api/meetingReview/about/{userId}             | User, Admin |  Vraća informacije o recenziji za pregled u profilu                     |
+| GET    | api/meetingReview/all              | Admin | Vraća sve recenzije |
 | POST   | api/meetingReview/create               | User, Admin | Kreira novu recenziju za Meeting                          |
-| DELETE   | api/meetingReview/delete  | User, Admin | Brisanje recenzije po ID oznaci                                               |
+| GET   | api/meetingReview/{id}  | User, Admin | Dohvaćanje recenzije po ID oznaci                                               |
+| DELETE   | api/meetingReview/{id}  | User, Admin | Brisanje recenzije po ID oznaci                                               |
+
+## 8. Dashboard Controller
+
+| Metoda | Endpoint                          | Authorize   | Opis                                                                            |
+| ------ | --------------------------------- | ----------- | ------------------------------------------------------------------------------- |
+| GET    | api/dashboard/{userId}             |  Admin |  Vraća korisnikov profil, poslane i dobivene requestove te listu dogovora(meetings)                       |
+
+## Oblikovni obrasci – recenzije korisnika (Bartol, SCRUM-43)
+
+| Kategorija | Obrazac | Datoteka | Problem | Zašto baš taj obrazac |
+| ---------- | ------- | -------- | ------- | --------------------- |
+| Kreacijski | Singleton | `prog-ing-azrv.client/src/services/reviewService.js` | Više dijelova aplikacije (forma za recenziju i pregled recenzija) treba isti pristup API-ju za recenzije. | JS modul se učita samo jednom, pa cijela aplikacija koristi jednu instancu `reviewService` s jednom točkom pristupa. |
+| Strukturni | Adapter | `prog-ing-azrv.client/src/utils/reviewAdapter.js` | Backend vraća `MeetingReviewDTO` (ocjena kao broj, datum kao ISO string, opis može biti `null`), a UI treba zvjezdice, hrvatski datum i tekst. | Prevodi sučelje backenda u oblik koji komponenta očekuje, bez mijenjanja backenda ili komponente. |
+| Ponašajni | Strategy | `prog-ing-azrv.client/src/utils/reviewSorts.js` | Recenzije se sortiraju na više načina (najnovije, najbolja, najlošija ocjena), a korisnik bira u runtimeu. | Svaki način sortiranja je zamjenjiva strategija; nova strategija je novi unos u `REVIEW_SORTS`, a `UserReviewsPage` se ne mijenja. |

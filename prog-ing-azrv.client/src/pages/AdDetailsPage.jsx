@@ -1,13 +1,16 @@
 import './Ads.css';
 import AuthorCard from '../components/AuthorCard.jsx';
 import Pill from '../components/Pill.jsx';
+import RequestMeetingButton from '../components/RequestMeetingButton.jsx';
 import Thumbnail from '../components/Thumbnail.jsx';
 import TopBar from '../components/TopBar.jsx';
 import { useAd } from '../hooks/useAds.js';
+import { useCurrentUser } from '../hooks/useCurrentUser.js';
 import { formatDate, formatMode } from '../utils/adFormat.js';
 
-export default function AdDetailsPage({ adId, onBack, onLogout }) {
+export default function AdDetailsPage({ adId, onBack, onLogout, onOpenReviews }) {
     const { data: ad, error, loading } = useAd(adId);
+    const me = useCurrentUser();
 
     return <main className="ads-page">
         <TopBar title="Detalji oglasa" onBack={onBack} onLogout={onLogout} />
@@ -28,7 +31,8 @@ export default function AdDetailsPage({ adId, onBack, onLogout }) {
                         <dt>Objavljeno</dt><dd>{formatDate(ad.createdAt)}</dd>
                     </dl>
                 </section>
-                <AuthorCard userName={ad.userName} />
+                <AuthorCard userName={ad.userName} onReviews={() => onOpenReviews(ad.userId, ad.userName)} />
+                <RequestMeetingButton adId={ad.id} isOwnAd={me?.userName === ad.userName} />
             </div>
         </div>}
     </main>;
