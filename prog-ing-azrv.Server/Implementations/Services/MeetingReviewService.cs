@@ -17,17 +17,6 @@ namespace prog_ing_azrv.Server.Implementations.Services
             this.uow = uow;
             this.mapper = mapper;
         }
-        public async Task CreateMeetingReview(MeetingReviewDTO meetingReviewDTO)
-        {
-            MeetingReview meetingReview = new MeetingReview()
-            {
-                Grade = meetingReviewDTO.Grade,
-                Description = meetingReviewDTO.Description,
-            };
-            await uow.MeetingReviews.InsertMeetingAsync(meetingReview);
-            await uow.SaveChangesAsync();
-
-        }
 
         public async Task<ReviewResult> CreateReviewAsync(string userId, ManipulateMeetingReviewDTO dto)
         {
