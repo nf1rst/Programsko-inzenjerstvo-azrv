@@ -11,6 +11,7 @@ public class ProfileService(
 {
     public async Task<ProfileDTO?> GetProfileAsync(string userId)
     {
+        if (string.IsNullOrWhiteSpace(userId)) throw new ArgumentException("UserID value invalid, plase enter userID");
         var user = await userRepo.GetByIdAsync(userId);
         if (user is null) return null;
 
