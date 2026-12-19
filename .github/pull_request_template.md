@@ -18,6 +18,7 @@
 - [ ] Build radi lokalno
 - [ ] Aplikacija se ponaša očekivano
 - [ ] Editirana dokumentacija
+- [ ] `dotnet test` se zeleni lokalno
 
 ## Napomena (opcionalno)
 

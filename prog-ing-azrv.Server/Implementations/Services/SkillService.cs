@@ -46,10 +46,6 @@ namespace prog_ing_azrv.Server.Implementations.Services
             return mapper.Map<ICollection<SkillDTO>>(skills);
         }
 
-        public async Task InsertSkillAsync(SkillDTO skillDTO)
-        {
-            Skill skill = new Skill() { Name = skillDTO.Name, SkillCategoryID = 1}; //placeholder
-            await uow.Skills.InsertSkillAsync(skill);
-        }
+
     }
 }

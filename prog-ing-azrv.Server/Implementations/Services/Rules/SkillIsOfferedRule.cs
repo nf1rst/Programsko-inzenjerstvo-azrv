@@ -4,9 +4,7 @@ using prog_ing_azrv.Server.Interfaces.Repos;
 using prog_ing_azrv.Server.Interfaces.Services.Rules;
 
 namespace prog_ing_azrv.Server.Implementations.Services.Rules
-{
-    // Oglas se smije objaviti samo za vještinu iz vlastite liste ponude.
-    public class SkillIsOfferedRule : IAdPublishingRule
+{    public class SkillIsOfferedRule : IAdPublishingRule
     {
         private readonly IUnitOfWork uow;
 

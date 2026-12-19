@@ -45,12 +45,14 @@ namespace prog_ing_azrv.Server.Implementations.Services
         public async Task<LocationDTO> GetLocationById(int id)
         {
             Location location = await uow.Locations.GetLocationByIdAsync(id);
+            if (location is null) throw new NoSuchInstanceException($"No location with id {id} found");
             return mapper.Map<LocationDTO>(location);
         }
 
         public async Task<LocationDTO> GetLocationByName(string name)
         {
             Location location = await uow.Locations.GetLocationByNameAsync(name);
+            if (location is null) throw new NoSuchInstanceException($"No location with name {name} found");
             return mapper.Map<LocationDTO>(location);
         }
 
