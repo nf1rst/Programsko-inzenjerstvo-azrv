@@ -27,7 +27,6 @@ namespace prog_ing_azrv.Server.Implementations.Services
         {
             if (string.IsNullOrEmpty(dto.UserId)) throw new ArgumentException("UserId is required");
 
-            // Lanac pravila: prvo pravilo koje odbije zaustavlja lanac.
             foreach (var rule in publishingRules)
             {
                 await rule.CheckAsync(dto.UserId, dto);
