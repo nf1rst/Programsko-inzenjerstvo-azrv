@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Azrv.TESTS.Services
+namespace Azrv.TESTS.Application.Services
 {
 
     public class AdminServiceTest

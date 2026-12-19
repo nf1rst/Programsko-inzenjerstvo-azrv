@@ -9,7 +9,7 @@ using prog_ing_azrv.Server.Interfaces.Services.Rules;
 using prog_ing_azrv.Server.Models;
 using prog_ing_azrv.Server.Models.M2N;
 
-namespace Azrv.TESTS.Services
+namespace Azrv.TESTS.Application.Services
 {
     public class AdvertisementServiceTest
     {
