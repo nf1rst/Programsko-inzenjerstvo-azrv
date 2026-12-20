@@ -21,9 +21,9 @@ namespace Azrv.TESTS.DAL.Repos
 
         private static async Task<AzrvContext> SeededAsync(params UserSkill[] userSkills)
         {
-            var context= Db.Create();
+            var context = Db.Create();
 
-            foreach(var id in userSkills.Select(us => us.UserID).Distinct())
+            foreach (var id in userSkills.Select(us => us.UserID).Distinct())
             {
                 context.Users.Add(new User { Id = id, UserName = id });
             }
@@ -163,6 +163,69 @@ namespace Azrv.TESTS.DAL.Repos
             Assert.False(await repo.DeleteAsync(us.Id, "u2"));
             Assert.False(await repo.DeleteAsync(999, "u1"));
             Assert.Single(ctx.UserSkills);
+        }
+    }
+    public class UserUserRepoTests
+    {
+        [Fact]
+        public async Task GetUserUserByUserIdsAsync_MatchesUserOnEitherSide()
+        {
+            using var ctx = Db.Create();
+            await ctx.SeedAsync(
+                new UserUser { FirstUserID = "A", SecondUserID = "B" },
+                new UserUser { FirstUserID = "C", SecondUserID = "A" },
+                new UserUser { FirstUserID = "X", SecondUserID = "Y" });
+
+            var result = await new UserUserRepo(ctx).GetUserUserByUserIdsAsync("A");
+
+            Assert.Equal(2, result.Count);
+        }
+
+        [Fact]
+        public async Task GetFriendIdsAsyncAsync_ReturnsSecondUserIds()
+        {
+            using var ctx = Db.Create();
+            await ctx.SeedAsync(
+                new UserUser { FirstUserID = "A", SecondUserID = "B" },
+                new UserUser { FirstUserID = "A", SecondUserID = "C" });
+
+            var result = await new UserUserRepo(ctx).GetFriendIdsAsyncAsync("A");
+
+            Assert.Equal(new[] { "B", "C" }, result.OrderBy(x => x));
+        }
+
+        [Fact]
+        public async Task GetFriendIdsAsyncAsync_ReturnsFriendsFromBothDirections()
+        {
+            using var ctx = Db.Create();
+            await ctx.SeedAsync(
+                new UserUser { FirstUserID = "A", SecondUserID = "B" },   // A added B
+                new UserUser { FirstUserID = "C", SecondUserID = "A" },   // C added A
+                new UserUser { FirstUserID = "X", SecondUserID = "Y" });  // unrelated
+
+            var result = await new UserUserRepo(ctx).GetFriendIdsAsyncAsync("A");
+
+            Assert.Equal(new[] { "B", "C" }, result.OrderBy(x => x));
+        }
+
+        [Fact]
+        public async Task GetFriendIdsAsyncAsync_NeverReturnsTheUsersOwnId()
+        {
+            using var ctx = Db.Create();
+            await ctx.SeedAsync(new UserUser { FirstUserID = "C", SecondUserID = "A" });
+
+            var result = await new UserUserRepo(ctx).GetFriendIdsAsyncAsync("A");
+
+            Assert.DoesNotContain("A", result);
+            Assert.Single(result);
+        }
+
+        [Fact]
+        public async Task GetFriendIdsAsyncAsync_NoFriends_ReturnsEmpty()
+        {
+            using var ctx = Db.Create();
+
+            Assert.Empty(await new UserUserRepo(ctx).GetFriendIdsAsyncAsync("A"));
         }
     }
 }
