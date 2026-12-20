@@ -53,7 +53,7 @@ namespace prog_ing_azrv.Server.Implementations.Repos
                 .Include(a => a.Location);
         }
 
-        public async Task<Advertisement> GetByIdAsync(int id)
+        public async Task<Advertisement?> GetByIdAsync(int id)
         {
             return await context.Advertisement.FirstOrDefaultAsync(a=>a.Id == id);
         }

@@ -20,8 +20,8 @@ namespace prog_ing_azrv.Server.Implementations.Repos
         }
         public Task<List<string>> GetFriendIdsAsyncAsync(string userId) =>
          context.Set<UserUser>().AsNoTracking()
-        .Where(f => f.FirstUserID == userId)
-        .Select(f => f.SecondUserID)
+        .Where(uu=>uu.FirstUserID==userId  || uu.SecondUserID==userId)
+         .Select(f=>f.FirstUserID==userId? f.SecondUserID:f.FirstUserID)
         .ToListAsync();
     }
 }
