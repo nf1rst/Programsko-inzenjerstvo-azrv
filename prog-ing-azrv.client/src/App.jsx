@@ -9,6 +9,7 @@ import AdminSkills from './pages/AdminSkills.jsx';
 import MeetingRequestsPage from './pages/MeetingRequestsPage.jsx';
 import ReviewPage from './pages/ReviewPage.jsx';
 import UserReviewsPage from './pages/UserReviewsPage.jsx';
+import CreateAdPage from './pages/CreateAdPage.jsx';
 import { authService } from './services/authService.js';
 import { adminService } from './services/adminService.js';
 
@@ -35,7 +36,7 @@ function App() {
         } catch {
             setIsAdmin(false);
         }
-        setPage('profile'); 
+        setPage('profile');
     }
 
     if (page === 'adminUsers') {
@@ -46,6 +47,9 @@ function App() {
     }
     if (page === 'requests') {
         return <MeetingRequestsPage onBack={() => setPage('profile')} onLogout={logout} />;
+    }
+    if (page === 'createAd') {
+        return <CreateAdPage onBack={() => setPage('profile')} onLogout={logout} onCreated={() => setPage('ads')} />;
     }
     if (page === 'reviews') {
         return <ReviewPage onBack={() => setPage('profile')} />;
@@ -69,6 +73,7 @@ function App() {
             onOpenAds={() => setPage('ads')}
             onOpenReviews={() => setPage('reviews')}
             onOpenRequests={() => setPage('requests')}
+            onOpenCreateAd={() => setPage('createAd')}
             onOpenAdminSkills={() => setPage('adminSkills')}
             onOpenAdminUsers={() => setPage('adminUsers')}
             onSignedOut={() => { setSuccessMessage(''); setIsAdmin(false); setPage('login'); }} />;

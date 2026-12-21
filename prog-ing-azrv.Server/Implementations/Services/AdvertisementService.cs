@@ -2,7 +2,9 @@
 using prog_ing_azrv.Server.DTOs.Advertisements;
 using prog_ing_azrv.Server.Exceptions;
 using prog_ing_azrv.Server.Interfaces.Repos;
+using prog_ing_azrv.Server.Implementations.Services.Builder;
 using prog_ing_azrv.Server.Interfaces.Services;
+using prog_ing_azrv.Server.Interfaces.Services.Rules;
 using prog_ing_azrv.Server.Models;
 using prog_ing_azrv.Server.Models.M2N;
 using System.Diagnostics;
@@ -13,28 +15,37 @@ namespace prog_ing_azrv.Server.Implementations.Services
     {
         private readonly IUnitOfWork uow;
         private readonly IMapper mapper;
-        public AdvertisementService(IUnitOfWork uow, IMapper mapper)
+        private readonly IEnumerable<IAdPublishingRule> publishingRules;
+        public AdvertisementService(IUnitOfWork uow, IMapper mapper, IEnumerable<IAdPublishingRule> publishingRules)
         {
             this.uow = uow;
             this.mapper = mapper;
+            this.publishingRules = publishingRules;
         }
 
         public async Task<AdDTO> CreateAdAsync(ManipulateAdDTO dto)
         {
-            UserSkill userSkill = await uow.UserSkills.GetUserSkillByUserIdAndSkillId(dto.UserId, dto.SkillId);
-            if (userSkill is null) throw new NoSuchInstanceException("No instance of userSkill was found");
-            Advertisement ad = new Advertisement()
+            if (string.IsNullOrEmpty(dto.UserId)) throw new ArgumentException("UserId is required");
+
+            foreach (var rule in publishingRules)
             {
-                UserSkillId = userSkill.Id,
-                AdStatus = AdStatus.Active,
-                Description = dto.Description,
-                Mode = dto.Mode,
-                LocationId = dto.LocationId,
-                IsActive = true
-            };
+                await rule.CheckAsync(dto.UserId, dto);
+            }
+
+            UserSkill offered = await uow.UserSkills.GetOfferedAsync(dto.UserId, dto.SkillId)
+                ?? throw new NoSuchInstanceException("The skill is not on your offer list");
+
+            Advertisement ad = AdvertisementBuilder.For(offered)
+                .WithMode(dto.Mode)
+                .WithDescription(dto.Description)
+                .AtLocation(dto.LocationId)
+                .Build();
+
             await uow.Advertisements.CreateAsync(ad);
             await uow.SaveChangesAsync();
-            return mapper.Map<AdDTO>(ad);
+
+            var saved = await uow.Advertisements.GetByIdWithDetailsAsync(ad.Id);
+            return mapper.Map<AdDTO>(saved ?? ad);
         }
 
         public async Task DeleteAdAsync(int id)

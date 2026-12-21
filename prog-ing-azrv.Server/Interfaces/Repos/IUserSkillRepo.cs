@@ -14,6 +14,7 @@ namespace prog_ing_azrv.Server.Interfaces.Repos
         Task<ICollection<UserSkill>> GetAllAsync();
         Task<UserSkill> GetUserSkillByUserIdAndSkillId(string userId, int skillId);
         Task<UserSkill?> GetByIdForUserAsync(int id, string userId);
+        Task<UserSkill?> GetOfferedAsync(string userId, int skillId);
 
     }
 }

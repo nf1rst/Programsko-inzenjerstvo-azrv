@@ -1,2 +1,4 @@
 C:\Users\ninaf\Desktop\schwanz\iii\semestar 5\prog ing\CODING PROJECT\prog-ing-azrv.client\obj\Debug\prog-ing-azrv.client.esproj.CoreCompileInputs.cache
 C:\Users\ninaf\Desktop\faks\iii\semestar 5\prog ing\CODING PROJECT\prog-ing-azrv.client\obj\Debug\prog-ing-azrv.client.esproj.CoreCompileInputs.cache
+C:\Users\ninaf\Desktop\azrv tsteing\Programsko-inzenjerstvo-azrv\prog-ing-azrv.client\obj\Debug\prog-ing-azrv.client.esproj.CoreCompileInputs.cache
+C:\Users\ninaf\Desktop\azrv\Programsko-inzenjerstvo-azrv\prog-ing-azrv.client\obj\Debug\prog-ing-azrv.client.esproj.CoreCompileInputs.cache

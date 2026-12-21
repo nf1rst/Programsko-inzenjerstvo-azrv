@@ -11,6 +11,13 @@ const STATUS_MESSAGES = {
     404: 'Traženi sadržaj ne postoji.'
 };
 
+// Opcije za zahtjev s JSON tijelom, da ih servisi ne ponavljaju.
+export const json = (method, body) => ({
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+});
+
 // Jedino mjesto koje zna kako se razgovara s API-jem (cookie auth, JSON, poruke grešaka).
 export async function request(path, options = {}) {
     let response;
