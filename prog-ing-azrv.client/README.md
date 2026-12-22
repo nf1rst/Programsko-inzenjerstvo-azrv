@@ -19,6 +19,10 @@ Vitest pokreće React komponente u okruženju jsdom. React Testing Library provj
 | `AdminSkills.test.jsx` | Dodavanje i brisanje vještina i kategorija, validacija, odustajanje i zabrana pristupa |
 | `RequestMeetingButton.test.jsx` | Vlastiti i tuđi oglas, slanje zahtjeva, dvostruki klik i pogreške |
 | `MeetingRequestsPage.test.jsx` | Primljeni i poslani zahtjevi, prihvaćanje, odbijanje i osvježavanje statusa |
+| `AdminUsersPage.test.jsx` | Admin pregled korisnika: statistika, vještine s razinom, opis, pretraga, pogreška pristupa i gumbi u zaglavlju |
+| `ReviewPage.test.jsx` | Moji termini: završavanje termina, forma za ocjenu, slanje recenzije, sukob 409 i pogreške |
+| `UserReviewsPage.test.jsx` | Recenzije korisnika: prosjek, prazna lista, sortiranje i pogreška dohvata |
+| `reviewUtils.test.js` | Unit testovi za Adapter (`reviewAdapter`) i Strategy (`reviewSorts`) |
 
 ## React + Vite
 
