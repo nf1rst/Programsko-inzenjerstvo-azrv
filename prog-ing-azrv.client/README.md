@@ -1,4 +1,26 @@
-# React + Vite
+# AZRV frontend
+
+## Pokretanje testova
+
+Iz mape `prog-ing-azrv.client` pokreni sljedeće naredbe uz Node.js 22.13+ ili 24 LTS.
+
+```sh
+npm ci
+npm test
+```
+
+Instalaciju ponovi kad se promijeni `package-lock.json`. Za pojedinu datoteku koristi npr. `npm test -- Profile.test.jsx`. Imena svih scenarija možeš vidjeti uz `npm test -- --reporter=verbose`.
+
+Vitest pokreće React komponente u okruženju jsdom. React Testing Library provjerava što korisnik može vidjeti i učiniti. Pomoćna funkcija `mockApi` zamjenjuje `fetch` u testovima pa se ne pokreću .NET, baza ni Docker. Testovi imaju zasebnu konfiguraciju `vitest.config.js` i ne traže razvojni HTTPS certifikat.
+
+| Datoteka u `src/test` | Što se provjerava |
+| --- | --- |
+| `Profile.test.jsx` | Prikaz profila i prijatelja, opis, liste želja i ponude, pristup administratorskom sučelju, odjava i istek prijave |
+| `AdminSkills.test.jsx` | Dodavanje i brisanje vještina i kategorija, validacija, odustajanje i zabrana pristupa |
+| `RequestMeetingButton.test.jsx` | Vlastiti i tuđi oglas, slanje zahtjeva, dvostruki klik i pogreške |
+| `MeetingRequestsPage.test.jsx` | Primljeni i poslani zahtjevi, prihvaćanje, odbijanje i osvježavanje statusa |
+
+## React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
