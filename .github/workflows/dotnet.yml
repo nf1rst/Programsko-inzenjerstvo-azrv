@@ -11,12 +11,16 @@ on:
     branches: [ "develop", "master" ]
 
 jobs:
-  build-and-test:
+  backend:
     runs-on: ubuntu-latest
 
     steps:
     - uses: actions/checkout@v4
-      
+    
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
@@ -43,4 +47,19 @@ jobs:
         indicators: true
         output: both
         thresholds: '10 15'
-      
+        
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: prog-ing-azrv.client
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: npm
+        cache-dependency-path: prog-ing-azrv.client/package-lock.json
+    - run: npm ci
+    - run: npm run build --if-present
+    - run: npm test
